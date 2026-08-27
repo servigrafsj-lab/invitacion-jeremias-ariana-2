@@ -1,0 +1,11 @@
+# Herramientas internas de ServiGraf: no van al sitio publicado
+VER INVITACION.bat
+servidor.js
+LEEME.md
+_originales/
+
+# Basura de pruebas
+.playwright-mcp/
+*.png
+Thumbs.db
+desktop.ini

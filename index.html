@@ -1,0 +1,2675 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#04050d">
+<title>Cumpleaños de Jeremías y Ariana · Modelo 2</title>
+
+<!-- ════════════════════════════════════════
+  Para que la invitación NO aparezca en Google.
+  NO BORRAR esta línea.
+════════════════════════════════════════ -->
+<meta name="robots" content="noindex, nofollow, noimageindex">
+
+<!-- ════════════════════════════════════════
+  VISTA PREVIA AL PEGAR EL LINK EN WHATSAPP
+  Es la tarjetita que se ve al mandar el link.
+  og:url y og:image necesitan la dirección COMPLETA.
+  Si el repo de GitHub se llama distinto,
+  hay que corregir estas dos líneas.
+════════════════════════════════════════ -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://servigrafsj-lab.github.io/invitacion-jeremias-ariana-2/">
+<meta property="og:title" content="Cumpleaños de Jeremías y Ariana">
+<meta property="og:description" content="Sábado 3 de octubre · 21:30 hs · Salón Rivero. ¡Te esperamos!">
+<meta property="og:image" content="https://servigrafsj-lab.github.io/invitacion-jeremias-ariana-2/fotos/foto.jpg">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="1280">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&family=Great+Vibes&family=Anton&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════════════════════════
+   TEMA — COLORES. Editá solo este bloque para cambiar la paleta.
+
+   MODELO 2 — LA PANTALLA ESTÁ PARTIDA AL MEDIO:
+     · toda la mitad IZQUIERDA es de él  → azul y oro (Boca)
+     · toda la mitad DERECHA  es de ella → rosa
+     · en el medio, una costura dorada que las une
+   Todo lo demás (incluidos los efectos 3D) sale de acá.
+════════════════════════════════════════════════════════ */
+:root{
+  /* — lado de él — */
+  --azul:#1157d8;
+  --azul-cl:#6aa8ff;
+  --azul-osc:#0a2a72;
+
+  /* — el color que une — */
+  --oro:#e9bb3d;
+  --oro-cl:#ffe294;
+  --oro-osc:#8c6a12;
+
+  /* — lado de ella — */
+  --rosa:#ff6fae;
+  --rosa-cl:#ffc6e0;
+  --rosa-osc:#a32c66;
+
+  --dark:#0a0c18;    /* fondo de los recuadros */
+  --deep:#04050d;    /* fondo general */
+  --white:#fff;
+
+  /* Vidrio de los recuadros */
+  --glass:rgba(10,12,24,.62);
+  --glass-line:rgba(233,187,61,.24);
+
+  /* Encuadre de la foto redonda de la portada.
+     Si cambiás la foto por otra, tocá estos tres valores. */
+  --foto-zoom:165%;
+  --foto-x:50%;
+  --foto-y:43%;
+
+  --vh:100vh;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:'Montserrat',sans-serif;
+  background:var(--deep);
+  color:#fff;
+  overflow-x:hidden;
+  -webkit-tap-highlight-color:transparent;
+}
+body.intro-lock{overflow:hidden;height:100%}
+
+/* ════════════════════════════════════════
+   EL FONDO PARTIDO AL MEDIO
+   Izquierda = la cancha de él (azul y oro, con el rayado de la camiseta).
+   Derecha   = el lado de ella (rosa, con lunares y brillos).
+   En el medio, una costura dorada encendida.
+════════════════════════════════════════ */
+.bg-lado{position:fixed;top:0;bottom:0;width:50.4%;z-index:0;pointer-events:none}
+
+/* ── LADO DE ÉL: azul y oro ── */
+.bg-lado.izq{
+  left:0;
+  background:
+    /* rayas finas doradas, como el rayado de una camiseta */
+    repeating-linear-gradient(112deg,rgba(233,187,61,.055) 0 2px,transparent 2px 30px),
+    /* la franja ancha de la camiseta, en diagonal */
+    repeating-linear-gradient(112deg,transparent 0 190px,rgba(233,187,61,.10) 190px 236px,transparent 236px 420px),
+    radial-gradient(ellipse 130% 52% at 22% -4%,rgba(23,102,240,.45) 0%,transparent 64%),
+    radial-gradient(ellipse 110% 45% at 8% 104%,rgba(10,42,114,.7) 0%,transparent 66%),
+    linear-gradient(180deg,#08204f 0%,#061634 52%,#030a1e 100%);
+}
+/* ── LADO DE ELLA: rosa ── */
+.bg-lado.der{
+  right:0;
+  background:
+    /* lunares */
+    radial-gradient(circle at 50% 50%,rgba(255,255,255,.07) 0 1.6px,transparent 2.4px) 0 0/30px 30px,
+    radial-gradient(circle at 50% 50%,rgba(255,226,148,.06) 0 1.4px,transparent 2.2px) 15px 15px/30px 30px,
+    radial-gradient(ellipse 130% 52% at 78% -4%,rgba(255,111,174,.4) 0%,transparent 64%),
+    radial-gradient(ellipse 110% 45% at 92% 104%,rgba(163,44,102,.55) 0%,transparent 66%),
+    linear-gradient(180deg,#3d0f28 0%,#28091c 52%,#150512 100%);
+}
+/* ── LA COSTURA DORADA DEL MEDIO ── */
+.bg-costura{
+  position:fixed;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;
+  z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,transparent 0%,rgba(233,187,61,.55) 10%,rgba(255,226,148,.9) 50%,rgba(233,187,61,.55) 90%,transparent 100%);
+  box-shadow:0 0 24px rgba(233,187,61,.55),0 0 60px rgba(233,187,61,.22);
+}
+/* Foto de fondo desenfocada en la portada */
+.bg-hero{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:url('fotos/hero-bg.jpg') center 30%/cover no-repeat;
+  transform:scaleX(-1);          /* también en espejo, para que acompañe */
+  filter:blur(36px) saturate(.34) brightness(.3) contrast(1.12);
+  opacity:.24;
+  transition:opacity .6s ease;
+}
+
+/* ─── MARCO FINO FIJO ───
+   Una línea dorada con un rombo arriba y otro abajo. */
+.marco-deco{
+  position:fixed;inset:11px;z-index:60;pointer-events:none;
+  border:1px solid rgba(233,187,61,.18);
+}
+.marco-deco::before,.marco-deco::after{
+  content:'';position:absolute;left:50%;width:9px;height:9px;
+  margin-left:-4.5px;transform:rotate(45deg);
+  border:1px solid rgba(233,187,61,.5);
+  background:#04050d;
+}
+.marco-deco::before{top:-5px}
+.marco-deco::after{bottom:-5px}
+
+/* ─── CANVAS 3D ───
+   #gl-bg  = polvo, corazones y estrellas que flotan (detrás de las secciones)
+   #gl-fg  = los números, la galería, el regalo y el confeti (delante)
+
+   OJO: un <canvas> es "elemento reemplazado". Con inset:0 y sin ancho
+   explícito NO se estira: toma su tamaño intrínseco (ancho x densidad de
+   pantalla), y en un celular con densidad 3 se ve 3 veces más grande y
+   corrido. Por eso van width/height obligatorios. */
+#gl-bg,#gl-fg{
+  position:fixed;top:0;left:0;
+  width:100%;height:100%;
+  display:block;pointer-events:none;
+}
+#gl-bg{z-index:1}
+#gl-fg{z-index:3}
+
+/* Destellos CSS: sólo se usan si el celu NO soporta 3D */
+.petals-bg{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.petal{position:absolute;font-size:1rem;opacity:0;animation:petal-fall linear infinite}
+@keyframes petal-fall{
+  0%{opacity:0;transform:translateY(-20px) rotate(0)}
+  10%{opacity:.6}90%{opacity:.25}
+  100%{opacity:0;transform:translateY(100vh) rotate(360deg)}
+}
+
+/* ════════════════════════════════════════
+   INTRO — EL SOBRE QUE SE ABRE
+════════════════════════════════════════ */
+#intro{
+  position:fixed;inset:0;z-index:9400;
+  background:
+    linear-gradient(90deg,
+      rgba(12,48,120,.55) 0%, rgba(8,28,72,.5) 46%,
+      rgba(233,187,61,.28) 49.6%, rgba(233,187,61,.28) 50.4%,
+      rgba(90,20,56,.5) 54%, rgba(140,32,84,.55) 100%),
+    radial-gradient(ellipse at 50% 45%,#12141f 0%,#0a0b14 55%,#020308 100%);
+  transition:opacity .8s ease;
+}
+#intro.off{opacity:0;pointer-events:none}
+.intro-ui{
+  position:fixed;inset:0;z-index:9600;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:flex-end;
+  padding:0 2rem calc(env(safe-area-inset-bottom,0px) + 3.2rem);
+  text-align:center;pointer-events:none;
+  transition:opacity .5s ease;
+}
+.intro-ui.off{opacity:0}
+.intro-pre{
+  font-size:.6rem;font-weight:700;letter-spacing:5px;
+  text-transform:uppercase;color:var(--oro-cl);opacity:.85;margin-bottom:.8rem;
+}
+.intro-tit{
+  font-family:'Playfair Display',serif;font-weight:500;
+  font-size:clamp(1.3rem,5.8vw,2rem);color:#fff;letter-spacing:1px;
+  margin-bottom:1.7rem;text-shadow:0 2px 34px rgba(233,187,61,.45);
+}
+.intro-tit .amp{font-family:'Great Vibes',cursive;color:var(--oro-cl);font-size:1.5em;line-height:.6;vertical-align:-.06em;margin:0 .12em}
+.intro-btn{
+  pointer-events:auto;cursor:pointer;
+  font-family:'Montserrat',sans-serif;
+  font-size:.7rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  color:#141008;border:none;border-radius:50px;padding:1rem 2.4rem;
+  background:linear-gradient(135deg,var(--oro-cl),var(--oro));
+  box-shadow:0 8px 30px rgba(233,187,61,.35);
+  animation:tap-pulse 2.2s ease-in-out infinite;
+}
+.intro-btn:active{transform:scale(.96)}
+@keyframes tap-pulse{
+  0%,100%{box-shadow:0 8px 30px rgba(233,187,61,.3),0 0 0 0 rgba(255,226,148,.4)}
+  50%    {box-shadow:0 8px 30px rgba(233,187,61,.5),0 0 0 18px rgba(255,226,148,0)}
+}
+.intro-skip{
+  position:fixed;top:calc(env(safe-area-inset-top,0px) + 16px);right:16px;z-index:9600;
+  pointer-events:auto;cursor:pointer;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);
+  color:rgba(255,255,255,.5);border-radius:50px;
+  font-family:'Montserrat',sans-serif;font-size:.6rem;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;padding:7px 14px;
+  transition:opacity .4s ease;
+}
+.intro-skip.off{opacity:0;pointer-events:none}
+/* destello al abrirse */
+#flash{
+  position:fixed;inset:0;z-index:9700;pointer-events:none;
+  background:radial-gradient(circle at 50% 50%,#fff 0%,#ffeec2 38%,transparent 74%);
+  opacity:0;
+}
+
+/* ─── PÁGINA ─── */
+.page{position:relative;z-index:2}
+section{position:relative}
+
+/* Vidrio reutilizable */
+.glass{
+  background:var(--glass);
+  border:1px solid var(--glass-line);
+  border-radius:3px;
+  backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
+  box-shadow:0 14px 44px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,226,148,.07);
+}
+
+/* ════════════════════════
+   PORTADA
+════════════════════════ */
+.hero{
+  min-height:var(--vh);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:3.4rem 1.4rem 2.6rem;text-align:center;
+}
+/* hueco donde se dibujan los números 23 ♥ 21 EN 3D */
+#anchor-nums{
+  width:min(440px,97vw);height:min(192px,43vw);
+  margin-bottom:.1rem;pointer-events:none;
+}
+
+.foto-wrap{
+  perspective:900px;width:min(158px,40vw);height:min(158px,40vw);
+  margin:.4rem auto 1.3rem;
+}
+.foto-tilt{
+  width:100%;height:100%;position:relative;
+  transform:rotateX(var(--ty,0deg)) rotateY(var(--tx,0deg));
+  transition:transform .18s ease-out;
+  transform-style:preserve-3d;
+}
+.foto-principal{
+  width:100%;height:100%;border-radius:50%;display:block;
+  background:url('fotos/foto.jpg') var(--foto-x) var(--foto-y)/var(--foto-zoom) no-repeat;
+  /* dada vuelta como un espejo, para que ella quede del lado rosa
+     y él del lado azul, igual que la decoración */
+  transform:scaleX(-1);
+  border:1px solid var(--oro);
+  box-shadow:0 0 0 7px rgba(233,187,61,.10),0 0 44px rgba(0,0,0,.8),0 14px 40px rgba(0,0,0,.7);
+  animation:foto-glow 6s ease-in-out infinite;
+}
+/* el resplandor va del azul al rosa: los dos motivos alrededor de la foto */
+@keyframes foto-glow{
+  0%,100%{box-shadow:0 0 0 8px rgba(17,87,216,.10),0 0 54px rgba(17,87,216,.22),0 14px 40px rgba(0,0,0,.7)}
+  50%    {box-shadow:0 0 0 8px rgba(255,111,174,.10),0 0 54px rgba(255,111,174,.22),0 14px 40px rgba(0,0,0,.7)}
+}
+/* El aro de la foto también está partido: la mitad de la izquierda es
+   azul y oro, la de la derecha rosa. Se hace con un degradé en círculo
+   al que se le vacía el centro. */
+.foto-ring,.foto-ring2{
+  position:absolute;border-radius:50%;pointer-events:none;
+}
+.foto-ring{
+  inset:-9px;
+  background:conic-gradient(from 0deg,
+     var(--rosa) 0deg, var(--rosa-cl) 78deg, var(--oro-cl) 172deg,
+     var(--oro) 188deg, var(--azul-cl) 282deg, var(--azul) 352deg, var(--rosa) 360deg);
+  /* "closest-side" es lo que hace que el 100% caiga justo en el borde del
+     círculo; sin eso el degradé se pasa de largo y tapa la foto. */
+  -webkit-mask:radial-gradient(circle closest-side,transparent calc(100% - 5px),#000 calc(100% - 5px));
+          mask:radial-gradient(circle closest-side,transparent calc(100% - 5px),#000 calc(100% - 5px));
+  opacity:.92;
+  filter:drop-shadow(0 0 14px rgba(233,187,61,.35));
+}
+.foto-ring2{
+  inset:-23px;
+  border:1px dashed rgba(255,255,255,.16);
+  border-top-color:rgba(255,226,148,.7);
+  animation:ring-spin 20s linear infinite;
+  transform:translateZ(18px);
+}
+@keyframes ring-spin{to{transform:translateZ(18px) rotate(360deg)}}
+/* el resplandor de la foto: azul de un lado, rosa del otro */
+.foto-principal{border-color:rgba(255,226,148,.85)}
+
+.hero-pre{
+  font-size:.58rem;font-weight:700;letter-spacing:5px;
+  text-transform:uppercase;color:var(--oro);margin-bottom:.9rem;display:block;
+}
+.hero-nombre{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.1rem,10.5vw,3.5rem);
+  font-weight:500;color:#fff;line-height:1.02;
+  letter-spacing:2px;
+  text-shadow:0 2px 44px rgba(233,187,61,.4);
+}
+.hero-amp{
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(2.3rem,12vw,3.9rem);
+  line-height:.9;margin:.1rem 0 .15rem;display:block;
+  background:linear-gradient(100deg,var(--azul-cl),var(--oro-cl) 48%,var(--rosa));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 18px rgba(233,187,61,.35));
+}
+.hero-sub{
+  font-family:'Playfair Display',serif;font-weight:400;
+  font-size:.9rem;color:var(--oro-cl);
+  margin:.9rem 0 1.2rem;letter-spacing:5px;text-transform:uppercase;
+}
+/* la rayita del medio: azul → oro → rosa */
+.hero-linea{
+  width:min(240px,64vw);height:1px;margin:0 auto 1.6rem;
+  background:linear-gradient(90deg,transparent,var(--azul-cl) 22%,var(--oro) 50%,var(--rosa) 78%,transparent);
+}
+.hero-fecha{
+  font-size:.66rem;font-weight:600;letter-spacing:3px;
+  text-transform:uppercase;color:rgba(255,255,255,.85);
+  background:var(--glass);border:1px solid rgba(233,187,61,.4);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-radius:2px;padding:10px 20px;display:inline-block;margin-bottom:2.2rem;
+}
+@media (max-width:400px){
+  .hero-fecha{font-size:.58rem;letter-spacing:2px;padding:9px 14px}
+  .hero-pre{font-size:.53rem;letter-spacing:3.6px}
+  .hero-sub{font-size:.8rem;letter-spacing:3.6px}
+}
+/* pantallas bajitas (celulares chicos o con el navegador a media pantalla):
+   la portada se achica sola para que la fecha no quede abajo del corte */
+@media (max-height:720px){
+  .hero{padding:1.6rem 1.4rem 2.4rem}
+  #anchor-nums{height:min(170px,38vw)}
+  .foto-wrap{width:min(138px,36vw);height:min(138px,36vw);margin:.3rem auto 1.1rem}
+  .hero-nombre{font-size:clamp(1.7rem,8.6vw,2.8rem)}
+  .hero-amp{font-size:clamp(1.9rem,10vw,3rem)}
+  .hero-sub{margin:.75rem 0 1.05rem}
+  .hero-linea{margin-bottom:1.1rem}
+  .hero-fecha{margin-bottom:1.4rem}
+}
+
+.scroll-hint{
+  font-size:.58rem;color:rgba(255,255,255,.35);
+  font-weight:700;letter-spacing:3px;text-transform:uppercase;
+}
+.scroll-hint::after{
+  content:'';display:block;width:1px;height:34px;margin:10px auto 0;
+  background:linear-gradient(180deg,rgba(233,187,61,.85),transparent);
+  animation:hint-drop 2s ease-in-out infinite;
+}
+@keyframes hint-drop{0%,100%{opacity:.2;transform:scaleY(.5)}50%{opacity:1;transform:scaleY(1)}}
+
+/* ════════════════════════════════════════
+   GUIRNALDA DE BANDERINES
+   Va entre sección y sección, y arriba de todo. Los banderines de la
+   izquierda son azules y dorados; los de la derecha, rosas. Se mueven
+   como si los corriera el viento, uno atrás del otro.
+════════════════════════════════════════ */
+.guirnalda{
+  display:flex;justify-content:center;align-items:flex-start;
+  gap:4px;padding:1.5rem 0 1.9rem;position:relative;
+}
+/* el hilo del que cuelgan */
+.guirnalda::before{
+  content:'';position:absolute;left:6%;right:6%;top:calc(1.5rem + 1px);height:1px;
+  background:linear-gradient(90deg,transparent,rgba(233,187,61,.5) 14%,rgba(255,226,148,.85) 50%,rgba(233,187,61,.5) 86%,transparent);
+}
+.guirnalda i{
+  width:15px;height:21px;display:block;
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:50% 0;
+  animation:banderin 3.4s ease-in-out infinite;
+}
+@keyframes banderin{
+  0%,100%{transform:rotate(-4.5deg)}
+  50%    {transform:rotate(4.5deg)}
+}
+/* guirnalda fija arriba de todo, sobre la portada */
+.guirnalda-techo{
+  position:absolute;top:0;left:0;right:0;z-index:4;
+  padding:0 6px;gap:0;pointer-events:none;
+  justify-content:space-between;   /* se estira de lado a lado */
+}
+.guirnalda-techo::before{top:1px;left:0;right:0}
+.guirnalda-techo i{width:17px;height:25px}
+
+/* ─── TÍTULOS DE SECCIÓN ─── */
+.sec{padding:4rem 1.4rem;text-align:center}
+.sec-title{
+  font-family:'Playfair Display',serif;font-weight:500;
+  font-size:clamp(1.35rem,5.8vw,1.85rem);
+  color:#fff;margin-bottom:.7rem;letter-spacing:1.5px;
+}
+.sec-title::after{
+  content:'';display:block;width:64px;height:1px;margin:.9rem auto .2rem;
+  background:linear-gradient(90deg,var(--azul-cl),var(--oro),var(--rosa));
+}
+.sec-subtitle{
+  font-size:.6rem;font-weight:700;letter-spacing:3.2px;
+  text-transform:uppercase;color:var(--oro);opacity:.92;
+  margin-bottom:2.2rem;display:block;
+}
+
+/* ════════════════════════
+   CUENTA REGRESIVA
+════════════════════════ */
+.countdown-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:10px;max-width:400px;margin:0 auto;
+}
+.countdown-item{
+  aspect-ratio:1;border-radius:50%;padding:0;overflow:hidden;position:relative;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border:1px solid rgba(233,187,61,.4);
+  background:radial-gradient(circle at 50% 32%,rgba(233,187,61,.12) 0%,rgba(0,0,0,.35) 72%);
+  box-shadow:inset 0 0 22px rgba(233,187,61,.07);
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+/* los cuatro aros van del azul al rosa */
+.countdown-item:nth-child(1){border-color:rgba(106,168,255,.55);background:radial-gradient(circle at 50% 32%,rgba(17,87,216,.20) 0%,rgba(0,0,0,.35) 72%)}
+.countdown-item:nth-child(2){border-color:rgba(233,187,61,.5)}
+.countdown-item:nth-child(3){border-color:rgba(233,187,61,.5)}
+.countdown-item:nth-child(4){border-color:rgba(255,111,174,.55);background:radial-gradient(circle at 50% 32%,rgba(255,111,174,.18) 0%,rgba(0,0,0,.35) 72%)}
+.countdown-num{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.5rem,6.6vw,2.1rem);font-weight:500;
+  color:var(--oro-cl);line-height:1;display:block;
+  text-shadow:0 0 26px rgba(233,187,61,.35);
+}
+.countdown-item:nth-child(1) .countdown-num{color:#cfe2ff}
+.countdown-item:nth-child(4) .countdown-num{color:var(--rosa-cl)}
+.countdown-lbl{
+  font-size:.48rem;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;color:rgba(255,255,255,.5);margin-top:5px;display:block;
+}
+
+/* ════════════════════════
+   LOS DOS FESTEJADOS
+════════════════════════ */
+.festejados{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  max-width:420px;margin:0 auto;
+}
+.festejado{
+  padding:1.7rem .9rem 1.6rem;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+}
+.festejado::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+}
+.festejado.el::before{background:linear-gradient(90deg,var(--azul),var(--oro))}
+.festejado.ella::before{background:linear-gradient(90deg,var(--rosa),var(--rosa-cl))}
+.festejado.el{border-color:rgba(17,87,216,.35);background:linear-gradient(180deg,rgba(17,87,216,.14) 0%,rgba(0,0,0,.34) 100%)}
+.festejado.ella{border-color:rgba(255,111,174,.32);background:linear-gradient(180deg,rgba(255,111,174,.13) 0%,rgba(0,0,0,.34) 100%)}
+.fest-em{font-size:1.5rem;line-height:1}
+.fest-edad{
+  font-family:'Playfair Display',serif;font-weight:600;
+  font-size:2.3rem;line-height:1.05;margin-top:.2rem;
+}
+.festejado.el .fest-edad{color:var(--oro-cl);text-shadow:0 0 24px rgba(17,87,216,.6)}
+.festejado.ella .fest-edad{color:var(--rosa-cl);text-shadow:0 0 24px rgba(255,111,174,.5)}
+.fest-nom{
+  font-family:'Playfair Display',serif;font-weight:500;font-size:1rem;
+  color:#fff;letter-spacing:1px;margin-top:.1rem;
+}
+
+/* ════════════════════════
+   GALERÍA 3D
+════════════════════════ */
+#anchor-galeria{
+  width:100%;height:min(420px,62vh);
+  margin:0 auto;cursor:grab;touch-action:pan-y;
+  pointer-events:auto;
+}
+#anchor-galeria:active{cursor:grabbing}
+.galeria-hint{
+  font-size:.56rem;font-weight:700;letter-spacing:2.4px;
+  text-transform:uppercase;color:rgba(255,255,255,.34);margin-top:.6rem;
+}
+.galeria-dots{display:flex;gap:7px;justify-content:center;margin-top:1rem}
+.galeria-dots i{
+  width:6px;height:6px;border-radius:50%;
+  background:rgba(255,255,255,.18);transition:all .3s;
+}
+.galeria-dots i.on{background:var(--oro-cl);width:20px;border-radius:3px}
+/* respaldo en 2D si no hay 3D */
+.galeria-grid{display:none;grid-template-columns:1fr 1fr;gap:10px;max-width:400px;margin:1.5rem auto 0}
+.galeria-grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:3px;border:1px solid rgba(233,187,61,.3);cursor:pointer}
+.galeria-grid img:first-child{grid-column:1/-1;aspect-ratio:16/9}
+body.no3d .galeria-grid{display:grid}
+body.no3d #anchor-galeria,body.no3d .galeria-hint,body.no3d .galeria-dots{display:none}
+
+/* ════════════════════════
+   DETALLES
+════════════════════════ */
+.detalles-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:10px;max-width:420px;margin:0 auto;
+}
+.detalle-card{
+  position:relative;
+  padding:1.6rem 1rem 1.3rem;display:flex;flex-direction:column;gap:5px;
+  border-radius:2px;
+  background:linear-gradient(180deg,rgba(233,187,61,.07) 0%,rgba(0,0,0,.34) 100%);
+  border:1px solid rgba(233,187,61,.24);
+  box-shadow:none;
+  transition:transform .25s ease,border-color .25s ease;
+}
+.detalle-card::before{
+  content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:40px;height:2px;
+  background:linear-gradient(90deg,var(--azul-cl),var(--oro),var(--rosa));
+  opacity:.9;
+}
+.detalle-card:hover{border-color:var(--oro);transform:translateY(-3px)}
+.detalle-card.full{grid-column:1/-1}
+.detalle-card.tap{cursor:pointer}
+.detalle-icon{font-size:1.4rem}
+.detalle-lbl{font-size:.53rem;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;color:var(--oro)}
+.detalle-val{font-size:.88rem;font-weight:500;color:#fff;line-height:1.45}
+.detalle-hint{font-size:.6rem;color:rgba(255,255,255,.4);font-weight:600;margin-top:2px}
+
+/* ════════════════════════
+   DRESS CODE
+════════════════════════ */
+.dresscode-box{padding:1.6rem 1.2rem;max-width:400px;margin:0 auto}
+.dresscode-items{display:flex;flex-direction:column;gap:14px}
+.dresscode-item{
+  display:flex;align-items:center;gap:14px;
+  border-left:2px solid var(--oro);
+  padding:10px 14px;text-align:left;
+}
+/* el primero azul, el último rosa: los dos motivos otra vez */
+.dresscode-item:first-child{border-left-color:var(--azul-cl)}
+.dresscode-item:last-child{border-left-color:var(--rosa)}
+.dresscode-item .em{font-size:1.5rem;flex-shrink:0}
+.dresscode-txt strong{
+  display:block;font-size:.7rem;font-weight:700;letter-spacing:1.4px;
+  color:var(--oro-cl);text-transform:uppercase;
+}
+.dresscode-item:first-child .dresscode-txt strong{color:#cfe2ff}
+.dresscode-item:last-child .dresscode-txt strong{color:var(--rosa-cl)}
+.dresscode-txt p{font-size:.8rem;color:rgba(255,255,255,.68);margin-top:3px;line-height:1.45}
+
+/* ════════════════════════
+   BOTONES
+════════════════════════ */
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:'Montserrat',sans-serif;font-size:.76rem;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;
+  border-radius:2px;padding:.95rem 1.8rem;
+  text-decoration:none;color:#fff;border:none;cursor:pointer;
+  transition:transform .2s,box-shadow .2s;
+}
+.btn:active{transform:scale(.96)}
+.btn-linea{background:transparent;border:1px solid var(--oro);color:var(--oro-cl)}
+.btn-oro{background:linear-gradient(135deg,var(--oro-cl),var(--oro));color:#141008;box-shadow:0 6px 22px rgba(0,0,0,.55);margin:4px}
+.btn-wa{background:#1f8f4a;font-size:.82rem;padding:1.05rem 2rem;border-radius:50px;animation:wa-pulse 2.4s ease-in-out infinite}
+@keyframes wa-pulse{0%,100%{box-shadow:0 0 0 0 rgba(31,143,74,.5)}50%{box-shadow:0 0 0 18px rgba(31,143,74,0)}}
+.wa-ico{width:22px;height:22px;flex-shrink:0}
+
+.box-txt{max-width:400px;margin:0 auto;padding:1.9rem 1.3rem}
+.box-txt p{font-size:.85rem;color:rgba(255,255,255,.7);line-height:1.7;margin-bottom:1.3rem}
+
+/* ════════════════════════
+   REGALO — CAJA 3D
+════════════════════════ */
+#anchor-regalo{
+  width:min(300px,72vw);height:min(300px,72vw);
+  margin:0 auto;cursor:pointer;pointer-events:auto;
+}
+.regalo-hint{
+  font-size:.56rem;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;
+  color:rgba(255,255,255,.4);margin-top:-.5rem;transition:opacity .4s;
+}
+.cvu-reveal{
+  max-height:0;opacity:0;overflow:hidden;
+  transition:max-height .8s cubic-bezier(.16,1,.3,1),opacity .6s ease .2s;
+}
+.cvu-reveal.open{max-height:560px;opacity:1}
+
+/* ════════════════════════
+   CONFIRMACIÓN
+════════════════════════ */
+.sec-confirm{padding:4.6rem 1.4rem 3rem;text-align:center}
+.confirm-emoji{font-size:2.9rem;display:block;margin-bottom:1rem;animation:spin-slow 4.5s ease-in-out infinite}
+@keyframes spin-slow{0%,100%{transform:rotate(-6deg) scale(1)}50%{transform:rotate(6deg) scale(1.06)}}
+.confirm-tit{font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(1.45rem,6.2vw,2rem);color:#fff;letter-spacing:1.5px;margin-bottom:.7rem}
+.confirm-sub{font-size:.84rem;color:rgba(255,255,255,.58);margin:0 auto 2.3rem;max-width:320px;line-height:1.7}
+.footer{
+  margin-top:3.2rem;font-size:.58rem;color:rgba(255,255,255,.26);
+  font-weight:600;letter-spacing:2px;text-transform:uppercase;line-height:2;
+}
+.footer a{color:var(--oro);text-decoration:none;font-weight:700}
+
+/* ════════════════════════════════════════
+   BOTÓN DE PAPEL PICADO
+   Queda flotando abajo a la derecha. Cada vez que se toca, explota
+   papel picado. Es sólo para divertirse.
+════════════════════════════════════════ */
+#btn-fiesta{
+  position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);
+  z-index:8000;width:52px;height:52px;border-radius:50%;border:none;cursor:pointer;
+  font-size:1.45rem;line-height:1;padding:0;
+  background:linear-gradient(140deg,var(--azul) 0%,var(--azul) 46%,var(--rosa) 54%,var(--rosa) 100%);
+  box-shadow:0 6px 22px rgba(0,0,0,.6),0 0 0 1px rgba(233,187,61,.45) inset;
+  opacity:0;transform:scale(.6);pointer-events:none;
+  transition:opacity .5s ease,transform .5s cubic-bezier(.16,1,.3,1);
+}
+#btn-fiesta.on{opacity:1;transform:none;pointer-events:auto}
+#btn-fiesta:active{transform:scale(.9)}
+
+/* ─── MODALES ─── */
+.modal-overlay{
+  display:none;position:fixed;inset:0;z-index:9000;
+  background:rgba(0,0,0,.9);backdrop-filter:blur(6px);
+  align-items:center;justify-content:center;padding:1.2rem;
+}
+.modal-overlay.active{display:flex;animation:fade-in .25s ease both}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+#modal-foto img{max-width:100%;max-height:86vh;border-radius:4px;box-shadow:0 20px 60px rgba(0,0,0,.8)}
+
+/* ─── AVISO (toast) ─── */
+#toast{
+  position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);
+  z-index:9800;background:rgba(8,9,18,.96);
+  border:1px solid var(--glass-line);border-radius:50px;
+  padding:11px 22px;font-size:.74rem;font-weight:600;color:#fff;
+  opacity:0;pointer-events:none;transition:all .35s cubic-bezier(.16,1,.3,1);
+  backdrop-filter:blur(10px);max-width:88vw;text-align:center;
+}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ─── APARICIÓN AL HACER SCROLL ─── */
+.r{opacity:0;transform:translateY(38px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.r.v{opacity:1;transform:none}
+.r.d1{transition-delay:.1s}.r.d2{transition-delay:.2s}
+.r.d3{transition-delay:.3s}.r.d4{transition-delay:.4s}
+
+/* Si el usuario pidió menos animación */
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .r{opacity:1;transform:none}
+}
+
+/* Aviso sólo visible al abrir el archivo con doble clic en la PC */
+#aviso-local{
+  display:none;position:fixed;left:12px;right:12px;
+  top:calc(env(safe-area-inset-top,0px) + 12px);
+  z-index:9900;background:rgba(233,187,61,.96);color:#141210;
+  border-radius:4px;padding:11px 14px;font-size:.72rem;font-weight:700;
+  line-height:1.5;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.7);
+}
+</style>
+</head>
+<body>
+
+<div class="bg-lado izq" aria-hidden="true"></div>
+<div class="bg-lado der" aria-hidden="true"></div>
+<div class="bg-costura" aria-hidden="true"></div>
+<div class="marco-deco" aria-hidden="true"></div>
+<div class="bg-hero" id="bg-hero"></div>
+<canvas id="gl-bg"></canvas>
+<canvas id="gl-fg"></canvas>
+<div class="petals-bg" id="petals"></div>
+
+<div id="aviso-local">
+  ⚠️ Estás abriendo el archivo con doble clic.<br>
+  Para verla completa en la PC, abrí <b>VER INVITACION.bat</b>
+</div>
+
+<!-- ════════════════════════════════════
+  INTRO — SOBRE 3D
+════════════════════════════════════ -->
+<div id="intro"></div>
+<div class="intro-ui" id="intro-ui">
+  <span class="intro-pre">Tenés una invitación</span>
+  <h2 class="intro-tit">Jeremías <span class="amp">&amp;</span> Ariana</h2>
+  <button class="intro-btn" id="btn-abrir">Tocá para abrir</button>
+</div>
+<button class="intro-skip" id="btn-skip">Saltar</button>
+<div id="flash"></div>
+
+<div class="page" id="page">
+
+<!-- ════════════════════════════════════
+  1 · PORTADA
+════════════════════════════════════ -->
+<section class="hero">
+  <div class="guirnalda guirnalda-techo" aria-hidden="true"></div>
+
+  <!-- LAS DOS BANDERAS Y LOS NÚMEROS 23 ♥ 21 EN 3D -->
+  <div id="anchor-nums" class="r"></div>
+
+  <div class="foto-wrap r d1">
+    <div class="foto-tilt" id="foto-tilt">
+      <div class="foto-principal" role="img" aria-label="Foto de Jeremías y Ariana"></div>
+      <div class="foto-ring"></div>
+      <div class="foto-ring2"></div>
+    </div>
+  </div>
+
+  <span class="hero-pre r d2">Tenemos el agrado de invitarte</span>
+  <h1 class="hero-nombre r d2">
+    Jeremías
+    <span class="hero-amp">&amp;</span>
+    Ariana
+  </h1>
+  <p class="hero-sub r d3" data-cfg="subtitulo">Cumplimos juntos</p>
+  <div class="hero-linea r d3"></div>
+  <div class="hero-fecha r d3" data-cfg="fechaTexto">Sábado 3 de octubre · 21:30 hs</div>
+
+  <p class="scroll-hint r d4">deslizá para ver</p>
+</section>
+
+<!-- ════════════════════════════════════
+  2 · CUENTA REGRESIVA
+════════════════════════════════════ -->
+<section class="sec">
+  <h2 class="sec-title r">Falta cada vez menos</h2>
+  <span class="sec-subtitle r d1">Para nuestra noche</span>
+  <div class="countdown-grid r d2">
+    <div class="countdown-item"><span class="countdown-num" id="cd-dias">00</span><span class="countdown-lbl">días</span></div>
+    <div class="countdown-item"><span class="countdown-num" id="cd-hs">00</span><span class="countdown-lbl">horas</span></div>
+    <div class="countdown-item"><span class="countdown-num" id="cd-min">00</span><span class="countdown-lbl">min</span></div>
+    <div class="countdown-item"><span class="countdown-num" id="cd-seg">00</span><span class="countdown-lbl">seg</span></div>
+  </div>
+</section>
+
+<div class="guirnalda" aria-hidden="true"></div>
+
+<!-- ════════════════════════════════════
+  3 · LOS DOS FESTEJADOS
+════════════════════════════════════ -->
+<section class="sec">
+  <h2 class="sec-title r">Los dos cumpleañeros</h2>
+  <span class="sec-subtitle r d1">Una fiesta, dos mitades</span>
+  <div class="festejados r d2">
+    <div class="festejado el glass">
+      <span class="fest-em">⚽</span>
+      <span class="fest-edad">23</span>
+      <strong class="fest-nom">Jeremías</strong>
+    </div>
+    <div class="festejado ella glass">
+      <span class="fest-em">🌸</span>
+      <span class="fest-edad">21</span>
+      <strong class="fest-nom">Ariana</strong>
+    </div>
+  </div>
+</section>
+
+<div class="guirnalda" aria-hidden="true"></div>
+
+<!-- ════════════════════════════════════
+  4 · GALERÍA 3D
+════════════════════════════════════ -->
+<section class="sec">
+  <h2 class="sec-title r">Nosotros</h2>
+  <span class="sec-subtitle r d1">Un recorrido en fotos</span>
+
+  <div id="anchor-galeria" class="r d2"></div>
+  <div class="galeria-dots" id="galeria-dots"></div>
+  <p class="galeria-hint">deslizá para girar · tocá para ampliar</p>
+
+  <!-- Respaldo 2D (sólo si el celular no soporta 3D) -->
+  <div class="galeria-grid" id="galeria-2d"></div>
+</section>
+
+<div class="guirnalda" aria-hidden="true"></div>
+
+<!-- ════════════════════════════════════
+  5 · DETALLES DE LA FIESTA
+════════════════════════════════════ -->
+<section class="sec">
+  <h2 class="sec-title r">La recepción</h2>
+  <span class="sec-subtitle r d1">Todo lo que necesitás saber</span>
+  <div class="detalles-grid r d2">
+    <div class="detalle-card">
+      <span class="detalle-icon">📅</span><span class="detalle-lbl">Fecha</span>
+      <span class="detalle-val" data-cfg="fechaLarga">Sábado 3 de octubre de 2026</span>
+    </div>
+    <div class="detalle-card">
+      <span class="detalle-icon">🕤</span><span class="detalle-lbl">Hora</span>
+      <span class="detalle-val" data-cfg="hora">21:30 hs</span>
+    </div>
+    <div class="detalle-card">
+      <span class="detalle-icon">🥂</span><span class="detalle-lbl">Salón</span>
+      <span class="detalle-val" data-cfg="salon">Salón Rivero</span>
+    </div>
+    <div class="detalle-card">
+      <span class="detalle-icon">👗</span><span class="detalle-lbl">Vestimenta</span>
+      <span class="detalle-val" data-cfg="dresscodeCorto">Elegante casual</span>
+    </div>
+    <div class="detalle-card full">
+      <span class="detalle-icon">⏰</span><span class="detalle-lbl">Puntualidad</span>
+      <span class="detalle-val" data-cfg="puntualidad">Te pedimos ser puntual: la recepción empieza 21:30 hs en punto</span>
+    </div>
+    <div class="detalle-card full tap" id="card-mapa">
+      <span class="detalle-icon">📍</span><span class="detalle-lbl">Dirección</span>
+      <span class="detalle-val" data-cfg="direccion">Salón Rivero · Villa del Salvador, San Juan</span>
+      <span class="detalle-hint">📲 Tocá para ver en Google Maps</span>
+    </div>
+    <div class="detalle-card full tap" id="card-agenda">
+      <span class="detalle-icon">🗓️</span><span class="detalle-lbl">Recordatorio</span>
+      <span class="detalle-val">Agendar en mi calendario</span>
+      <span class="detalle-hint">📲 Tocá para descargar el recordatorio</span>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+  6 · DRESS CODE
+════════════════════════════════════ -->
+<section class="sec">
+  <h2 class="sec-title r">Código de vestimenta</h2>
+  <span class="sec-subtitle r d1" data-cfg="dresscodeCorto">Elegante casual</span>
+  <div class="dresscode-box glass r d2">
+    <div class="dresscode-items" id="lista-dresscode"></div>
+  </div>
+</section>
+
+<div class="guirnalda" aria-hidden="true"></div>
+
+<!-- ════════════════════════════════════
+  7 · SUGERIR CANCIÓN
+════════════════════════════════════ -->
+<section class="sec">
+  <h2 class="sec-title r">La música de la noche</h2>
+  <span class="sec-subtitle r d1">Sumá tu tema a la lista</span>
+  <div class="box-txt glass r d2">
+    <p>¿Qué canción no puede faltar? Mandanosla y la agregamos a la playlist de la fiesta. 🎶</p>
+    <a class="btn btn-linea" id="btn-cancion" href="#" target="_blank" rel="noopener">🎤 Sugerir canción</a>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+  8 · REGALO — CAJA 3D
+════════════════════════════════════ -->
+<section class="sec">
+  <h2 class="sec-title r">Si querés hacernos un regalo</h2>
+  <span class="sec-subtitle r d1">Tu presencia ya es el mejor regalo</span>
+
+  <div id="anchor-regalo" class="r d2"></div>
+  <p class="regalo-hint" id="regalo-hint">tocá el regalo para abrirlo</p>
+
+  <div class="cvu-reveal" id="cvu-reveal">
+    <div class="box-txt glass">
+      <p>Que estés esa noche es todo lo que necesitamos.</p>
+      <p>Y si igual te dan ganas de traernos algo, llevalo a la fiesta y lo abrimos juntos. 🥂</p>
+    </div>
+  </div>
+</section>
+
+<div class="guirnalda" aria-hidden="true"></div>
+
+<!-- ════════════════════════════════════
+  9 · CONFIRMACIÓN
+════════════════════════════════════ -->
+<section class="sec-confirm">
+  <span class="confirm-emoji r">🥂</span>
+  <h2 class="confirm-tit r d1">Confirmá tu asistencia</h2>
+  <p class="confirm-sub r d2">Es importante que nos avises si venís, para reservar tu lugar en la mesa. ¡Te esperamos!</p>
+
+  <a class="btn btn-wa r d3" id="btn-confirmar" href="#" target="_blank" rel="noopener">
+    <svg class="wa-ico" viewBox="0 0 32 32" fill="none">
+      <path d="M16 5C9.925 5 5 9.925 5 16c0 2.1.563 4.072 1.547 5.768L5.25 26.75l5.13-1.344A10.96 10.96 0 0016 27c6.075 0 11-4.925 11-11S22.075 5 16 5zm-2.94 6c.248 0 .512.002.735.012.263.01.55.027.825.633.32.687.98 2.394 1.063 2.567.083.174.138.376.028.607-.11.23-.165.376-.33.578-.165.202-.347.45-.495.605-.165.174-.338.366-.146.716.193.35.86 1.42 1.85 2.3 1.274 1.137 2.348 1.485 2.688 1.65.34.165.54.138.743-.083.202-.22.852-.99 1.08-1.33.229-.34.458-.284.77-.174.311.11 1.98.935 2.32 1.1.34.165.567.247.65.385.083.138.083.798-.193 1.568-.275.77-1.613 1.513-2.217 1.568-.57.055-1.1.257-3.703-.77-3.117-1.228-5.08-4.42-5.233-4.62-.156-.202-1.265-1.678-1.265-3.2 0-1.522.798-2.274 1.081-2.586.284-.312.615-.394.825-.394z" fill="white"/>
+    </svg>
+    Confirmar asistencia
+  </a>
+
+  <p class="footer r d4">
+    Invitación digital hecha por<br>
+    <a href="https://wa.me/5492645234646" target="_blank" rel="noopener">ServiGraf · 264-523-4646</a><br>
+    San Juan
+  </p>
+</section>
+
+</div><!-- fin .page -->
+
+<button id="btn-fiesta" title="Tirar papel picado" aria-label="Tirar papel picado">🎉</button>
+
+<div class="modal-overlay" id="modal-foto"><img id="modal-foto-img" src="" alt=""></div>
+<div id="toast"></div>
+
+<script src="lib/three.min.js"></script>
+<script>
+/* ══════════════════════════════════════════════════════════════
+   ╔════════════════════════════════════════════════════════╗
+   ║   ZONA PARA EDITAR — TODOS LOS DATOS DEL EVENTO        ║
+   ║   Cambiá sólo lo que está entre comillas.              ║
+   ╚════════════════════════════════════════════════════════╝
+══════════════════════════════════════════════════════════════ */
+const CFG = {
+
+  /* ── NOMBRES Y TEXTOS DE LA PORTADA ── */
+  nombres:      'Jeremías y Ariana',
+  nombreEl:     'Jeremías',
+  nombreElla:   'Ariana',
+  edadEl:       '23',                      // el número 3D de la izquierda
+  edadElla:     '21',                      // el número 3D de la derecha
+  subtitulo:    'Cumplimos juntos',
+  inicial:      'J&A',                     // lo que dice el sello del sobre
+  fechaTexto:   'Sábado 3 de octubre · 21:30 hs',
+
+  /* ── FECHA REAL DEL EVENTO (para la cuenta regresiva) ──
+     Formato:  'AÑO-MES-DÍAThora:minutos:00'   →  2026-10-03T21:30:00 */
+  fechaEvento:  '2026-10-03T21:30:00',
+
+  /* ── DETALLES DE LA FIESTA ── */
+  fechaLarga:   'Sábado 3 de octubre de 2026',
+  hora:         '21:30 hs',
+  salon:        'Salón Rivero',
+  direccion:    'Salón Rivero · Villa del Salvador, San Juan',
+  puntualidad:  'Te pedimos ser puntual: la recepción empieza 21:30 hs en punto',
+  dresscodeCorto:'Elegante casual',
+
+  /* ── LINK DEL MAPA (el que se abre al tocar la dirección) ── */
+  linkMapa:     'https://maps.app.goo.gl/BAhz4kza5GuWgWbK6',
+
+  /* ── TELÉFONO PARA CONFIRMAR (con 549 y sin espacios ni guiones) ── */
+  telefono:     '5492645684704',
+
+  /* ── DRESS CODE ── */
+  dresscode: [
+    ['👔','Ellos','Camisa o remera prolija con pantalón de vestir o jean oscuro. El saco es opcional.'],
+    ['👗','Ellas','Vestido, mono o conjunto elegante. Cómoda para bailar toda la noche.'],
+    ['👟','El punto justo','Elegante casual: arreglate, pero vení cómodo. Se baila hasta tarde.']
+  ],
+
+  /* ── FOTOS DE LA GALERÍA 3D (las que están en la carpeta "fotos") ── */
+  fotos: [
+    'fotos/galeria1.jpg',
+    'fotos/galeria2.jpg',
+    'fotos/galeria3.jpg',
+    'fotos/galeria4.jpg',
+    'fotos/galeria5.jpg',
+    'fotos/galeria6.jpg'
+  ]
+};
+/* ══════════════ FIN DE LA ZONA PARA EDITAR ══════════════ */
+
+
+/* ══════════════════════════════════════════════════════════════
+   DE ACÁ PARA ABAJO ES EL MOTOR 3D — no hace falta tocar nada
+══════════════════════════════════════════════════════════════ */
+(function(){
+'use strict';
+
+const $  = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const clamp  = (v,a,b) => v<a?a:(v>b?b:v);
+const lerp   = (a,b,t) => a+(b-a)*t;
+const rand   = (a,b) => a+Math.random()*(b-a);
+// suavizados
+const easeOut  = t => 1-Math.pow(1-t,3);
+const easeIO   = t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
+const easeBack = t => 1+2.7*Math.pow(t-1,3)+1.7*Math.pow(t-1,2);
+// tramo de tiempo normalizado entre a y b
+const seg = (t,a,b) => clamp((t-a)/(b-a),0,1);
+
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ─────────────────────────────────────────
+   1 · CONTENIDO: volcar CFG en la página
+───────────────────────────────────────── */
+$$('[data-cfg]').forEach(el=>{
+  const v = CFG[el.dataset.cfg];
+  if (v != null && v !== '') el.textContent = v;
+});
+
+// dress code
+$('#lista-dresscode').innerHTML = (CFG.dresscode||[]).map(d=>
+  `<div class="dresscode-item"><span class="em">${d[0]}</span>
+     <div class="dresscode-txt"><strong>${d[1]}</strong><p>${d[2]}</p></div></div>`).join('');
+
+// galería 2D de respaldo
+$('#galeria-2d').innerHTML = (CFG.fotos||[]).map((f,i)=>
+  `<img src="${f}" alt="Foto ${i+1}" loading="lazy">`).join('');
+$('#galeria-2d').addEventListener('click', e=>{
+  if (e.target.tagName === 'IMG') abrirFoto(e.target.src);
+});
+
+/* ─── Guirnaldas de banderines ───
+   Los de la mitad izquierda salen azules y dorados; los de la derecha,
+   rosas. Cada uno arranca su vaivén un toque después que el anterior,
+   así la guirnalda parece que la corre el viento. */
+$$('.guirnalda').forEach(g=>{
+  const techo = g.classList.contains('guirnalda-techo');
+  const N = techo ? 16 : 12;
+  const izq = ['var(--azul)','var(--oro)','var(--azul-cl)','var(--oro-cl)'];
+  const der = ['var(--rosa)','var(--rosa-cl)','var(--rosa-osc)','var(--oro-cl)'];
+  let h = '';
+  for(let i=0;i<N;i++){
+    const lado = (i < N/2) ? izq : der;
+    h += '<i style="background:'+lado[i%lado.length]+';animation-delay:'+(i*.12).toFixed(2)+'s"></i>';
+  }
+  g.innerHTML = h;
+});
+
+// puntitos de la galería 3D
+$('#galeria-dots').innerHTML = (CFG.fotos||[]).map(()=>'<i></i>').join('');
+
+// enlaces de WhatsApp / mapa
+const wa = txt => `https://wa.me/${CFG.telefono}?text=${encodeURIComponent(txt)}`;
+$('#btn-cancion').href   = wa(`¡Hola! Mi sugerencia de canción para el cumple de ${CFG.nombres} es: `);
+$('#btn-confirmar').href = wa(`¡Hola! Confirmo mi asistencia al cumple de ${CFG.nombres} 🥂`);
+$('#card-mapa').addEventListener('click',()=>{
+  window.open(CFG.linkMapa || ('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(CFG.direccion)),'_blank');
+});
+
+/* ─── Recordatorio para el calendario (archivo .ics) ─── */
+$('#card-agenda').addEventListener('click',()=>{
+  const ini = new Date(CFG.fechaEvento);
+  const fin = new Date(ini.getTime() + 6.5*3600*1000);
+  const z = n => String(n).padStart(2,'0');
+  const fmt = d => d.getUTCFullYear()+z(d.getUTCMonth()+1)+z(d.getUTCDate())+'T'+z(d.getUTCHours())+z(d.getUTCMinutes())+'00Z';
+  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ServiGraf//Invitacion//ES','BEGIN:VEVENT',
+    'UID:'+Date.now()+'@servigraf','DTSTAMP:'+fmt(new Date()),
+    'DTSTART:'+fmt(ini),'DTEND:'+fmt(fin),
+    'SUMMARY:Cumpleaños de '+CFG.nombres,
+    'LOCATION:'+(CFG.salon?CFG.salon+' - ':'')+CFG.direccion,
+    'DESCRIPTION:¡Te esperamos!','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
+  a.download = 'Cumple-'+CFG.nombres.replace(/\s+/g,'-')+'.ics';
+  a.click();
+  toast('🗓️ Recordatorio descargado');
+});
+
+/* ─── Aviso (toast) ─── */
+let toastT;
+function toast(msg){
+  const t=$('#toast');t.textContent=msg;t.classList.add('on');
+  clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600);
+}
+
+/* ─── Modal de foto ─── */
+// Al tocar la pantalla en el celular, el navegador manda el "click" un rato
+// después de soltar el dedo. Ese click caía sobre el modal recién abierto y lo
+// cerraba al instante: parecía que no abría. Por eso se ignoran los cierres
+// durante el primer medio segundo.
+let modalAbiertoEn = 0;
+function abrirFoto(src){
+  $('#modal-foto-img').src = src;
+  $('#modal-foto').classList.add('active');
+  modalAbiertoEn = performance.now();
+}
+$('#modal-foto').addEventListener('click',()=>{
+  if (performance.now() - modalAbiertoEn < 500) return;
+  $('#modal-foto').classList.remove('active');
+});
+
+/* ─── Cuenta regresiva ─── */
+const fechaEvento = new Date(CFG.fechaEvento);
+const cd = {d:$('#cd-dias'),h:$('#cd-hs'),m:$('#cd-min'),s:$('#cd-seg')};
+function tickCountdown(){
+  const diff = fechaEvento - new Date();
+  const p = n => String(Math.max(0,n)).padStart(2,'0');
+  if (diff <= 0){ cd.d.textContent=cd.h.textContent=cd.m.textContent=cd.s.textContent='00'; return; }
+  cd.d.textContent = p(Math.floor(diff/86400000));
+  cd.h.textContent = p(Math.floor(diff%86400000/3600000));
+  cd.m.textContent = p(Math.floor(diff%3600000/60000));
+  cd.s.textContent = p(Math.floor(diff%60000/1000));
+}
+tickCountdown(); setInterval(tickCountdown,1000);
+
+/* ─── Aparición al hacer scroll ─── */
+const obs = new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('v'); obs.unobserve(e.target); } });
+},{threshold:.12});
+$$('.r').forEach(el=>obs.observe(el));
+
+/* ─── Alto real de la pantalla en el celu ─── */
+const setVh = () => document.documentElement.style.setProperty('--vh', window.innerHeight+'px');
+setVh(); addEventListener('resize',setVh); addEventListener('orientationchange',setVh);
+
+/* ─── Aviso si abrieron el archivo con doble clic ─── */
+if (location.protocol === 'file:') $('#aviso-local').style.display='block';
+
+/* ─── Foto de fondo: se desvanece al bajar ─── */
+addEventListener('scroll',()=>{
+  const f = clamp(1 - scrollY/(innerHeight*.9),0,1);
+  $('#bg-hero').style.opacity = (.32*f).toFixed(3);
+},{passive:true});
+
+
+/* ══════════════════════════════════════════════════════════════
+   2 · MOTOR 3D
+══════════════════════════════════════════════════════════════ */
+const T = window.THREE;
+
+function soportaWebGL(){
+  try{
+    const c=document.createElement('canvas');
+    return !!(window.WebGLRenderingContext && (c.getContext('webgl2')||c.getContext('webgl')));
+  }catch(e){ return false; }
+}
+
+// Si no hay 3D → modo simple con destellos CSS y galería en 2D
+if (!T || !soportaWebGL() || REDUCED){
+  document.body.classList.add('no3d');
+  $('#gl-bg').style.display='none'; $('#gl-fg').style.display='none';
+  const cont=$('#petals'), ems=['❖','◈','♥','·','❖','♥'];
+  const cols=['#6aa8ff','#e9bb3d','#ff6fae','#ffe294','#ffc6e0'];
+  for(let i=0;i<22;i++){
+    const p=document.createElement('div');p.className='petal';
+    p.textContent=ems[(Math.random()*ems.length)|0];
+    p.style.color=cols[(Math.random()*cols.length)|0];
+    p.style.left=(Math.random()*100)+'vw';
+    p.style.fontSize=(Math.random()*.7+.5)+'rem';
+    p.style.animationDuration=(Math.random()*10+9)+'s';
+    p.style.animationDelay=(Math.random()*10)+'s';
+    cont.appendChild(p);
+  }
+  terminarIntroSimple();
+} else {
+  arrancar3D();
+}
+
+function terminarIntroSimple(){
+  $('#btn-abrir').addEventListener('click', ()=>{
+    $('#intro').classList.add('off'); $('#intro-ui').classList.add('off'); $('#btn-skip').classList.add('off');
+    document.body.classList.remove('intro-lock');
+    setTimeout(()=>{ $('#intro').style.display='none'; },900);
+  });
+  $('#btn-skip').addEventListener('click',()=>$('#btn-abrir').click());
+  document.body.classList.add('intro-lock');
+}
+
+/* ══════════════════════════════════════════════════════════════
+   MOTOR PRINCIPAL
+══════════════════════════════════════════════════════════════ */
+function arrancar3D(){
+
+  /* ── Nivel de detalle según el dispositivo ── */
+  const anchoCorto = Math.min(innerWidth, innerHeight);
+  const nucleos = navigator.hardwareConcurrency || 4;
+  const Q = (anchoCorto < 420 || nucleos <= 4) ? 0 : (anchoCorto < 900 ? 1 : 2);   // 0 bajo · 1 medio · 2 alto
+  const DPR = Math.min(devicePixelRatio || 1, Q === 0 ? 1.5 : 2);
+
+  /* ── LOS DOS MOTIVOS, en números para el 3D ── */
+  const COL = {
+    azul:0x1157d8, azulCl:0x6aa8ff, azulOsc:0x0a2a72,
+    oro:0xe9bb3d,  oroCl:0xffe294,  oroOsc:0x8c6a12,
+    rosa:0xff6fae, rosaCl:0xffc6e0, rosaOsc:0xa32c66,
+    crema:0xfff4d8
+  };
+
+  /* ─────────────────────────────
+     Texturas hechas por código
+  ───────────────────────────── */
+  function texPunto(){
+    const c=document.createElement('canvas'); c.width=c.height=64;
+    const x=c.getContext('2d'), g=x.createRadialGradient(32,32,0,32,32,32);
+    g.addColorStop(0,'rgba(255,255,255,1)');
+    g.addColorStop(.35,'rgba(255,240,200,.72)');
+    g.addColorStop(1,'rgba(233,187,61,0)');
+    x.fillStyle=g; x.fillRect(0,0,64,64);
+    const t=new T.CanvasTexture(c); t.colorSpace=T.SRGBColorSpace; return t;
+  }
+  // corazoncito lleno: es lo que flota en el fondo, en oro, azul y rosa
+  function texCorazon(){
+    const c=document.createElement('canvas'); c.width=c.height=128;
+    const x=c.getContext('2d');
+    x.fillStyle='#ffffff';
+    x.beginPath();
+    x.moveTo(64,116);
+    x.bezierCurveTo(-6,62,20,10,64,44);
+    x.bezierCurveTo(108,10,134,62,64,116);
+    x.closePath(); x.fill();
+    // brillito arriba a la izquierda, para que no se vea plano
+    x.globalAlpha=.5; x.fillStyle='#ffffff';
+    x.beginPath(); x.ellipse(44,48,11,7,-0.5,0,6.3); x.fill();
+    x.globalAlpha=1;
+    const t=new T.CanvasTexture(c); t.colorSpace=T.SRGBColorSpace; return t;
+  }
+  // estrellita de cuatro puntas
+  function texEstrella(){
+    const c=document.createElement('canvas'); c.width=c.height=128;
+    const x=c.getContext('2d');
+    x.fillStyle='#ffffff';
+    x.beginPath();
+    x.moveTo(64,2);   x.lineTo(76,52);  x.lineTo(126,64); x.lineTo(76,76);
+    x.lineTo(64,126); x.lineTo(52,76);  x.lineTo(2,64);   x.lineTo(52,52);
+    x.closePath(); x.fill();
+    const t=new T.CanvasTexture(c); t.colorSpace=T.SRGBColorSpace; return t;
+  }
+  // globo de fiesta (sube flotando por el fondo)
+  function texGlobo(){
+    const c=document.createElement('canvas'); c.width=96; c.height=128;
+    const x=c.getContext('2d');
+    x.fillStyle='#ffffff';
+    x.beginPath(); x.ellipse(48,52,34,44,0,0,6.3); x.fill();
+    x.beginPath(); x.moveTo(40,94); x.lineTo(56,94); x.lineTo(48,106); x.closePath(); x.fill();
+    x.strokeStyle='rgba(255,255,255,.75)'; x.lineWidth=2;
+    x.beginPath(); x.moveTo(48,106); x.quadraticCurveTo(58,116,46,127); x.stroke();
+    x.globalAlpha=.55;
+    x.beginPath(); x.ellipse(36,38,9,14,-.5,0,6.3); x.fill();   // el brillo
+    x.globalAlpha=1;
+    const t=new T.CanvasTexture(c); t.colorSpace=T.SRGBColorSpace; return t;
+  }
+  // papelito de papel picado (cae dando vueltas)
+  function texPapelito(){
+    const c=document.createElement('canvas'); c.width=c.height=64;
+    const x=c.getContext('2d');
+    x.fillStyle='#ffffff';
+    x.beginPath(); x.roundRect ? x.roundRect(16,6,32,52,6) : x.rect(16,6,32,52);
+    x.fill();
+    const t=new T.CanvasTexture(c); t.colorSpace=T.SRGBColorSpace; return t;
+  }
+
+  /* ── dibujitos sueltos que se usan en las banderas y en el sobre ── */
+  function estrellaCanvas(x,cx,cy,rE,rI,col){
+    x.fillStyle=col; x.beginPath();
+    for(let i=0;i<10;i++){
+      const a=-Math.PI/2+i*Math.PI/5, r=(i%2?rI:rE);
+      const px=cx+Math.cos(a)*r, py=cy+Math.sin(a)*r;
+      i?x.lineTo(px,py):x.moveTo(px,py);
+    }
+    x.closePath(); x.fill();
+  }
+  function corazonCanvas(x,cx,cy,r,col){
+    x.fillStyle=col; x.beginPath();
+    x.moveTo(cx, cy+r*.92);
+    x.bezierCurveTo(cx-r*1.55, cy-r*.05, cx-r*.75, cy-r*.95, cx, cy-r*.28);
+    x.bezierCurveTo(cx+r*.75, cy-r*.95, cx+r*1.55, cy-r*.05, cx, cy+r*.92);
+    x.closePath(); x.fill();
+  }
+
+  // "cielo" de reflejo: hace que los globos parezcan metal de verdad.
+  // Tiene una luz azul, una dorada y una rosa: los tres colores de la fiesta.
+  function texEntorno(){
+    const c=document.createElement('canvas'); c.width=512; c.height=256;
+    const x=c.getContext('2d');
+    const g=x.createLinearGradient(0,0,0,256);
+    g.addColorStop(0,'#fff9ec'); g.addColorStop(.24,'#f2dcae');
+    g.addColorStop(.48,'#8e7a55'); g.addColorStop(.7,'#332f33');
+    g.addColorStop(1,'#08080c');
+    x.fillStyle=g; x.fillRect(0,0,512,256);
+    const luz=(cx,cy,r,col)=>{
+      const rg=x.createRadialGradient(cx,cy,0,cx,cy,r);
+      rg.addColorStop(0,col); rg.addColorStop(1,'rgba(0,0,0,0)');
+      x.fillStyle=rg; x.fillRect(cx-r,cy-r,r*2,r*2);
+    };
+    luz(108,42,118,'rgba(255,253,246,1)');
+    luz(372,58,96,'rgba(255,238,196,.95)');
+    luz(58,148,105,'rgba(120,170,255,.55)');     // reflejo azul
+    luz(430,158,105,'rgba(255,150,200,.5)');     // reflejo rosa
+    luz(250,196,140,'rgba(190,165,120,.3)');
+    const t=new T.CanvasTexture(c);
+    t.mapping=T.EquirectangularReflectionMapping; t.colorSpace=T.SRGBColorSpace;
+    return t;
+  }
+  // papel del sobre: grano + sombreado suave para que no se vea plano
+  function texPapel(base){
+    const c=document.createElement('canvas'); c.width=c.height=256;
+    const x=c.getContext('2d');
+    x.fillStyle=base; x.fillRect(0,0,256,256);
+    const g=x.createLinearGradient(0,0,256,256);
+    g.addColorStop(0,'rgba(255,244,220,.22)');
+    g.addColorStop(.42,'rgba(255,255,255,0)');
+    g.addColorStop(1,'rgba(0,0,0,.5)');
+    x.fillStyle=g; x.fillRect(0,0,256,256);
+    x.fillStyle='#d8c088';
+    for(let i=0;i<3200;i++){
+      x.globalAlpha=Math.random()*.035;
+      x.fillRect(Math.random()*256,Math.random()*256,1.5,1.5);
+    }
+    x.globalAlpha=1;
+    const t=new T.CanvasTexture(c); t.colorSpace=T.SRGBColorSpace;
+    return t;
+  }
+  // lámina dorada (para bordes y marcos): degradé diagonal, no un color plano
+  function texOroLamina(){
+    const c=document.createElement('canvas'); c.width=c.height=256;
+    const x=c.getContext('2d');
+    const g=x.createLinearGradient(0,0,256,256);
+    g.addColorStop(0,'#5c4413'); g.addColorStop(.2,'#dcbf76');
+    g.addColorStop(.36,'#fff6da'); g.addColorStop(.52,'#e9bb3d');
+    g.addColorStop(.7,'#7d611f'); g.addColorStop(.85,'#ffe294');
+    g.addColorStop(1,'#6a5018');
+    x.fillStyle=g; x.fillRect(0,0,256,256);
+    const t=new T.CanvasTexture(c); t.colorSpace=T.SRGBColorSpace; return t;
+  }
+  // sombra blanda (mancha oscura difuminada)
+  function texSombra(){
+    const c=document.createElement('canvas'); c.width=c.height=128;
+    const x=c.getContext('2d'), g=x.createRadialGradient(64,64,0,64,64,64);
+    g.addColorStop(0,'rgba(0,0,0,.85)'); g.addColorStop(.5,'rgba(0,0,0,.4)');
+    g.addColorStop(1,'rgba(0,0,0,0)');
+    x.fillStyle=g; x.fillRect(0,0,128,128);
+    return new T.CanvasTexture(c);
+  }
+  // degradé para que el reflejo del piso se apague hacia abajo
+  function texDesvanecer(){
+    const c=document.createElement('canvas'); c.width=4; c.height=64;
+    const x=c.getContext('2d');
+    const g=x.createLinearGradient(0,0,0,64);
+    g.addColorStop(0,'#000'); g.addColorStop(.55,'#303030'); g.addColorStop(1,'#fff');
+    x.fillStyle=g; x.fillRect(0,0,4,64);
+    return new T.CanvasTexture(c);
+  }
+
+  const TEX = {
+    punto:texPunto(), corazon:texCorazon(), estrella:texEstrella(),
+    globo:texGlobo(), papelito:texPapelito(),
+    papel:texPapel('#f8f2e3'), oro:texOroLamina(), sombra:texSombra(),
+    fade:texDesvanecer()
+  };
+
+  // cuentas que se reusan en todo el motor (para no crear basura en cada cuadro)
+  const _m = new T.Matrix4(), _q = new T.Quaternion(), _e = new T.Euler(),
+        _v = new T.Vector3(), _s = new T.Vector3();
+
+  /* ═════════════════════════════════════════
+     CAPA DE FONDO — polvo, corazones y estrellas
+  ═════════════════════════════════════════ */
+  const bgR = new T.WebGLRenderer({canvas:$('#gl-bg'), alpha:true, antialias:false, powerPreference:'high-performance'});
+  bgR.setPixelRatio(DPR);
+  // el "true" hace que el canvas mida en pantalla exactamente lo mismo que la
+  // ventana; sin eso, en celulares de densidad alta se agranda y se corre
+  bgR.setSize(innerWidth, innerHeight, true);
+
+  const bgScene = new T.Scene();
+  const bgCam = new T.PerspectiveCamera(62, innerWidth/innerHeight, .1, 120);
+  bgCam.position.z = 12;
+
+  // — polvo: mitad dorado, y el resto azul y rosa —
+  const N_POLVO = [480, 850, 1400][Q];
+  const posP = new Float32Array(N_POLVO*3), colP = new Float32Array(N_POLVO*3);
+  const cOro = new T.Color(COL.oroCl), cAzul = new T.Color(COL.azulCl),
+        cRosa = new T.Color(COL.rosaCl), cBlanco = new T.Color(0xfff6ea);
+  for(let i=0;i<N_POLVO;i++){
+    posP[i*3]   = rand(-22,22);
+    posP[i*3+1] = rand(-30,30);
+    posP[i*3+2] = rand(-26,7);
+    const r = Math.random();
+    // el azul cae más de un lado y el rosa del otro, como el fondo de la página
+    const c = r<.42 ? cOro : (r<.66 ? (posP[i*3]<0?cAzul:cRosa) : (r<.86 ? (posP[i*3]<0?cRosa:cAzul) : cBlanco));
+    colP[i*3]=c.r; colP[i*3+1]=c.g; colP[i*3+2]=c.b;
+  }
+  const gPolvo = new T.BufferGeometry();
+  gPolvo.setAttribute('position', new T.BufferAttribute(posP,3));
+  gPolvo.setAttribute('color',    new T.BufferAttribute(colP,3));
+  const polvo = new T.Points(gPolvo, new T.PointsMaterial({
+    size:.14, map:TEX.punto, vertexColors:true, transparent:true,
+    opacity:.7, depthWrite:false, blending:T.AdditiveBlending, sizeAttenuation:true
+  }));
+  bgScene.add(polvo);
+
+  // — luces suaves de fondo (bokeh): azules de un lado, rosas del otro —
+  const bokeh = [];
+  for(let i=0;i<[4,6,9][Q];i++){
+    const x0 = rand(-16,16);
+    const s = new T.Sprite(new T.SpriteMaterial({
+      map:TEX.punto, color:(x0<0 ? COL.azul : COL.rosa),
+      transparent:true, opacity:rand(.05,.13), depthWrite:false, blending:T.AdditiveBlending
+    }));
+    s.position.set(x0, rand(-24,24), rand(-20,-4));
+    s.scale.setScalar(rand(5,13));
+    s.userData = {vy:rand(.08,.22), fase:rand(0,6.3)};
+    bgScene.add(s); bokeh.push(s);
+  }
+
+  // — lo que flota en el fondo —
+  //   Cada grupo elige el color según de qué lado de la pantalla nace: los de
+  //   la izquierda salen azules y dorados, los de la derecha rosas. Cuando uno
+  //   se va de pantalla vuelve a nacer del MISMO lado, así la división se
+  //   mantiene todo el tiempo. `dir` es +1 si sube y -1 si cae.
+  const flotantes = [];
+  function armarFlotantes(tex, cantidad, colIzq, colDer, escalaMin, escalaMax, dir, alto){
+    const geo = new T.PlaneGeometry(1,1);
+    const mat = new T.MeshBasicMaterial({
+      map:tex, transparent:true, side:T.DoubleSide,
+      depthWrite:false, opacity:.9, blending:T.AdditiveBlending
+    });
+    const malla = new T.InstancedMesh(geo, mat, cantidad);
+    malla.instanceMatrix.setUsage(T.DynamicDrawUsage);
+    const datos = [];
+    for(let i=0;i<cantidad;i++){
+      const lado = (i % 2 === 0) ? -1 : 1;              // mitad de cada lado
+      const paleta = lado < 0 ? colIzq : colDer;
+      malla.setColorAt(i, new T.Color(paleta[(Math.random()*paleta.length)|0]));
+      datos.push({
+        lado:lado, x:lado*rand(1.2,17), y:rand(-26,26), z:rand(-14,4),
+        s:rand(escalaMin,escalaMax) * (alto||1), vy:rand(.18,.55),
+        rx:rand(0,6.3), ry:rand(0,6.3), rz:rand(0,6.3),
+        dx:rand(.15,.5), dy:rand(.2,.7), dz:rand(.1,.45),
+        bal:rand(.35,1.1), fase:rand(0,6.3)
+      });
+    }
+    if (malla.instanceColor) malla.instanceColor.needsUpdate = true;
+    bgScene.add(malla);
+    flotantes.push({malla, datos, n:cantidad, dir:(dir||1), alto:(alto||1)});
+  }
+  const PAL_IZQ = [COL.azul, COL.azulCl, COL.oro, COL.oroCl];
+  const PAL_DER = [COL.rosa, COL.rosaCl, COL.rosaOsc, COL.oroCl];
+  // globos que suben
+  armarFlotantes(TEX.globo,    [10,16,24][Q], PAL_IZQ, PAL_DER, .38, .85,  1, 1.33);
+  // corazones y estrellas que suben
+  armarFlotantes(TEX.corazon,  [6,10,16][Q],  [COL.oroCl,COL.azulCl], [COL.rosa,COL.rosaCl], .24, .5, 1);
+  armarFlotantes(TEX.estrella, [7,11,18][Q],  [COL.oroCl,COL.oro],    [COL.rosaCl,COL.oroCl], .26, .62, 1);
+  // papel picado que cae despacito
+  armarFlotantes(TEX.papelito, [14,24,36][Q], PAL_IZQ, PAL_DER, .16, .3, -1);
+
+  /* ═════════════════════════════════════════
+     CAPA DELANTERA — los números, la galería,
+     el regalo, el confeti y el sobre de la intro
+  ═════════════════════════════════════════ */
+  const fgCv = $('#gl-fg');
+  const fgR = new T.WebGLRenderer({canvas:fgCv, alpha:true, antialias:Q>0, powerPreference:'high-performance'});
+  fgR.setPixelRatio(DPR);
+  fgR.setSize(innerWidth, innerHeight, true);
+  fgR.autoClear = false;
+  fgR.toneMapping = T.ACESFilmicToneMapping;
+  fgR.toneMappingExposure = 1.12;
+
+  // mapa de reflejos para los metales
+  const pmrem = new T.PMREMGenerator(fgR);
+  pmrem.compileEquirectangularShader();
+  const ENV = pmrem.fromEquirectangular(texEntorno()).texture;
+
+  const matMetal = (col, rough) => new T.MeshStandardMaterial({
+    color:col, metalness:1, roughness:rough, envMap:ENV, envMapIntensity:1.6
+  });
+  // material tipo globo metalizado (el de los números de la portada)
+  const matGlobo = (col, rough, metal) => new T.MeshPhysicalMaterial({
+    color:col, metalness:(metal==null?.92:metal), roughness:(rough==null?.2:rough),
+    clearcoat:1, clearcoatRoughness:.09,
+    envMap:ENV, envMapIntensity:1.7
+  });
+
+  function lucesEstandar(scene, intensidad){
+    const k = intensidad || 1;
+    scene.add(new T.AmbientLight(0xfff0e0, .45*k));
+    const d = new T.DirectionalLight(0xfff8ee, 1.9*k); d.position.set(3,5,4); scene.add(d);
+    const p1 = new T.PointLight(COL.azulCl, 20*k, 24); p1.position.set(-5,-1,4.5); scene.add(p1);
+    const p2 = new T.PointLight(COL.rosaCl, 18*k, 24); p2.position.set(5,-.5,4.5); scene.add(p2);
+    const p3 = new T.PointLight(0xffffff, 16*k, 22); p3.position.set(0,3.5,4); scene.add(p3);
+    return {p1,p2,p3};
+  }
+
+  /* ─────────────────────────────
+     LA PORTADA EN 3D — las dos banderas y los números
+
+     LOS NÚMEROS son distintos a los del modelo 1: allá eran globos
+     redondos; acá son letras de imprenta, con una tipografía de camiseta
+     (Anton), pesada y recta. Cada cifra se dibuja UNA sola vez en un
+     lienzo —relleno de color y contorno dorado— y después se apila muchas
+     veces, una atrás de otra, para darle espesor: se ve un número macizo,
+     con el canto dorado, como el número de una camiseta.
+
+     Como usa la tipografía y no coordenadas, si cambiás `edadEl` o
+     `edadElla` el número nuevo se dibuja solo, tenga las cifras que tenga.
+  ───────────────────────────── */
+  const elNums = $('#anchor-nums');
+  const scNum = new T.Scene();
+  const camNum = new T.PerspectiveCamera(38, 2.16, .1, 60);
+  camNum.position.set(0, .02, 5.3);
+  camNum.lookAt(0,0,0);
+  lucesEstandar(scNum, 1);
+
+  const grupoNums = new T.Group();
+  const numIzq = new T.Group();     // el número de él
+  const numDer = new T.Group();     // el número de ella
+  let corazonMesh = null;
+  const banderas = [];
+  grupoNums.add(numIzq, numDer);
+  scNum.add(grupoNums);
+
+  const LADO = 3.4;      // cuánto mide el lienzo de cada cifra en el mundo 3D
+  const PROF = .34;      // espesor del número
+
+  /* ── una cifra, dibujada con la tipografía ── */
+  function texDigito(dig, relleno, borde){
+    const S = 512, c = document.createElement('canvas');
+    c.width = c.height = S;
+    const x = c.getContext('2d');
+    x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+    x.font = '400 340px Anton, "Arial Black", Impact, sans-serif';
+    x.lineJoin = 'round'; x.miterLimit = 2;
+    const linea = 38;
+    // Se mide ANTES de dibujar: así la cifra queda justo en el centro del
+    // lienzo, sea cual sea la tipografía que termine usando el celular.
+    const m = x.measureText(dig);
+    const arriba = m.actualBoundingBoxAscent  || 246;
+    const abajo  = m.actualBoundingBoxDescent || 0;
+    const base = S/2 + (arriba - abajo)/2;
+    x.strokeStyle = borde; x.lineWidth = linea;
+    x.strokeText(dig, S/2, base);      // primero el contorno, bien grueso
+    x.fillStyle = relleno;
+    x.fillText(dig, S/2, base);        // y encima el relleno
+    const t = new T.CanvasTexture(c);
+    t.colorSpace = T.SRGBColorSpace;
+    t.anisotropy = Math.min(4, fgR.capabilities.getMaxAnisotropy());
+    return {
+      tex:  t,
+      ancho:(m.width + linea)          / S * LADO,
+      alto: (arriba + abajo + linea)   / S * LADO
+    };
+  }
+
+  /* ── la misma cifra apilada muchas veces: así toma espesor ──
+     Cada capa es una lámina finita. Amontonadas quedan tan juntas que no se
+     ven los escalones, y de costado se ve el canto dorado del contorno.
+     Las de atrás van más oscuras, para que el número tenga sombra propia. */
+  function digito3D(dig, relleno, borde){
+    const d = texDigito(dig, relleno, borde);
+    const capas = Q ? 34 : 20;
+    const mat = new T.MeshStandardMaterial({
+      map:d.tex, alphaTest:.45, side:T.DoubleSide,
+      metalness:.3, roughness:.38, envMap:ENV, envMapIntensity:1.05
+    });
+    const malla = new T.InstancedMesh(new T.PlaneGeometry(LADO, LADO), mat, capas);
+    const col = new T.Color();
+    for(let i=0;i<capas;i++){
+      const f = i/(capas-1);                       // 0 = la de más atrás
+      _m.makeTranslation(0, 0, -PROF/2 + f*PROF);
+      malla.setMatrixAt(i, _m);
+      col.setScalar(.32 + .68*f*f);
+      malla.setColorAt(i, col);
+    }
+    malla.instanceMatrix.needsUpdate = true;
+    if (malla.instanceColor) malla.instanceColor.needsUpdate = true;
+    malla.frustumCulled = false;
+    return { malla:malla, ancho:d.ancho, alto:d.alto };
+  }
+
+  // escribe un número entero (una, dos o tres cifras) centrado en un grupo
+  function escribirNumero(grupo, texto, relleno, borde){
+    const piezas = String(texto).split('').map(function(d){ return digito3D(d, relleno, borde); });
+    const juntas = .06;                            // cuánto se pegan entre sí
+    let total = -juntas*(piezas.length-1), alto = 0;
+    piezas.forEach(function(pz){ total += pz.ancho; if (pz.alto > alto) alto = pz.alto; });
+    let x = -total/2;
+    piezas.forEach(function(pz){
+      pz.malla.position.x = x + pz.ancho/2;
+      x += pz.ancho - juntas;
+      grupo.add(pz.malla);
+    });
+    grupo.userData.ancho = total;
+    grupo.userData.alto  = alto;
+    return total;
+  }
+
+  /* ─────────────────────────────
+     LAS DOS BANDERAS QUE CUELGAN ATRÁS
+     La de la izquierda es azul con la franja dorada; la de la derecha,
+     rosa. Cuelgan de un palo dorado y ondean solas, con la punta de
+     abajo recortada en banderines.
+  ───────────────────────────── */
+  function texBanderin(colA, colB, colFranja, dibujo){
+    const W = 256, H = 172, c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    const x = c.getContext('2d');
+    const g = x.createLinearGradient(0,0,W,H);
+    g.addColorStop(0,colA); g.addColorStop(1,colB);
+    x.fillStyle = g; x.fillRect(0,0,W,H);
+    x.fillStyle = colFranja; x.fillRect(0, 56, W, 48);      // la franja ancha
+    if (dibujo) dibujo(x, W, H);
+    x.strokeStyle = 'rgba(255,255,255,.2)'; x.lineWidth = 5;
+    x.strokeRect(2.5, 2.5, W-5, H-32);
+    // el borde de abajo, recortado en puntas
+    x.globalCompositeOperation = 'destination-out';
+    const n = 7, w = W/n;
+    for(let i=0;i<=n;i++){
+      x.beginPath();
+      x.moveTo(i*w - w/2, H); x.lineTo(i*w + w/2, H); x.lineTo(i*w, H-30);
+      x.closePath(); x.fill();
+    }
+    x.globalCompositeOperation = 'source-over';
+    const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t;
+  }
+
+  function armarBanderin(tex, ancho, alto){
+    const g = new T.Group();
+    const geo = new T.PlaneGeometry(ancho, alto, 20, 14);
+    geo.translate(0, -alto/2, 0);          // el pivote queda arriba: la tela cuelga
+    geo.userData.base = Float32Array.from(geo.attributes.position.array);
+    geo.userData.alto = alto;
+    const tela = new T.Mesh(geo, new T.MeshStandardMaterial({
+      map:tex, alphaTest:.5, side:T.DoubleSide,
+      roughness:.6, metalness:.16, envMap:ENV, envMapIntensity:.6
+    }));
+    g.add(tela);
+    const palo = new T.Mesh(new T.CylinderGeometry(.05,.05,ancho*1.12,10), matMetal(0xf1c74a,.26));
+    palo.rotation.z = Math.PI/2; palo.position.y = .06;
+    g.add(palo);
+    const bola = new T.SphereGeometry(.095,12,10), matBola = matMetal(0xffe294,.2);
+    [-1,1].forEach(function(k){
+      const b = new T.Mesh(bola, matBola);
+      b.position.set(k*ancho*.56, .06, 0); g.add(b);
+    });
+    g.userData = { tela:tela };
+    banderas.push(g);
+    return g;
+  }
+
+  // mueve la tela: quieta arriba (donde está el palo) y suelta abajo
+  function ondear(g, t, fase){
+    const tela = g.userData.tela, geo = tela.geometry;
+    const alto = geo.userData.alto;
+    const pos = geo.attributes.position, base = geo.userData.base;
+    for(let i=0;i<pos.count;i++){
+      const bx = base[i*3], by = base[i*3+1];
+      const u = clamp(-by/alto, 0, 1);        // 0 arriba, 1 abajo del todo
+      const w = u*u;
+      pos.setZ(i, (Math.sin(bx*1.45 + t*2.2 + fase)*.32 + Math.sin(u*4.2 - t*1.6)*.15) * w);
+      pos.setX(i, bx + Math.sin(u*3.3 - t*1.8 + fase)*.11*w);
+      pos.setY(i, by + Math.cos(u*2.9 + t*1.35)*.05*w);
+    }
+    pos.needsUpdate = true;
+    geo.computeVertexNormals();
+  }
+
+  /* ── el corazón de oro que va entre los dos números ── */
+  function formaCorazon(){
+    const f = new T.Shape();
+    f.moveTo(0,-0.62);
+    f.bezierCurveTo(-0.86, 0.10, -0.44, 0.78, 0, 0.30);
+    f.bezierCurveTo( 0.44, 0.78,  0.86, 0.10, 0,-0.62);
+    return f;
+  }
+  function corazon3D(material){
+    const geo = new T.ExtrudeGeometry(formaCorazon(), {
+      depth:.2, curveSegments:Q?16:9,
+      bevelEnabled:true, bevelThickness:.05, bevelSize:.05, bevelSegments:Q?3:1
+    });
+    geo.center();
+    return new T.Mesh(geo, material);
+  }
+
+  /* ── se arma toda la portada ── */
+  function armarPortada3D(){
+    // banderas, atrás de los números
+    const bIzq = armarBanderin(texBanderin('#1a5fd0','#08276b','#f1c74a',function(x,W,H){
+      estrellaCanvas(x, W/2, 80, 22, 9.5, '#08276b');
+    }), 4.0, 3.0);
+    bIzq.position.set(-2.2, 1.62, -1.4); bIzq.rotation.y = .13;
+    const bDer = armarBanderin(texBanderin('#ff8ec6','#a72a63','#ffe0ee',function(x,W,H){
+      corazonCanvas(x, W/2, 78, 20, '#e14b92');
+    }), 4.0, 3.0);
+    bDer.position.set(2.2, 1.62, -1.4); bDer.rotation.y = -.13;
+    scNum.add(bIzq, bDer);
+
+    // los números
+    const anEl   = escribirNumero(numIzq, CFG.edadEl   || '23', '#1a5fe0', '#f1c74a');
+    const anElla = escribirNumero(numDer, CFG.edadElla || '21', '#ff77b4', '#ffe294');
+    numIzq.position.x = -(anEl/2   + .58);
+    numDer.position.x =  (anElla/2 + .58);
+    // Que entre siempre en el recuadro, tenga las cifras que tenga: se mide
+    // lo que ocupa de punta a punta y de arriba a abajo, y se achica lo
+    // necesario. El recuadro llega hasta 3.94 de ancho y 1.82 de alto.
+    const medio = Math.max(Math.abs(numIzq.position.x) + anEl/2,
+                           Math.abs(numDer.position.x) + anElla/2);
+    const mitadAlto = Math.max(numIzq.userData.alto, numDer.userData.alto) / 2;
+    grupoNums.scale.setScalar(Math.min(.98, 3.45/medio, 1.5/mitadAlto));
+
+    // el corazón dorado del medio
+    const matCorazon = matGlobo(0xffd45e, .13);
+    matCorazon.emissive = new T.Color(0x6b4c05);
+    matCorazon.emissiveIntensity = .45;
+    corazonMesh = corazon3D(matCorazon);
+    corazonMesh.scale.setScalar(.52);
+    corazonMesh.position.set(0, -.02, .35);
+    grupoNums.add(corazonMesh);
+
+    // resplandor detrás: azul de un lado, rosa del otro
+    const halo = function(col, x, esc, op){
+      const h = new T.Sprite(new T.SpriteMaterial({
+        map:TEX.punto, color:col, transparent:true, opacity:op,
+        depthWrite:false, blending:T.AdditiveBlending
+      }));
+      h.scale.setScalar(esc); h.position.set(x, 0, -2.2);
+      grupoNums.add(h);
+    };
+    halo(COL.azul,  numIzq.position.x, 3.6, .3);
+    halo(COL.rosa,  numDer.position.x, 3.6, .3);
+    halo(COL.oroCl, 0, 2.1, .26);
+
+    // chispitas: doradas y azules a la izquierda, doradas y rosas a la derecha
+    const n = [40,80,120][Q], arr = new Float32Array(n*3), col = new Float32Array(n*3);
+    const cA = new T.Color(COL.azulCl), cR = new T.Color(COL.rosaCl), cO = new T.Color(COL.oroCl);
+    for(let i=0;i<n;i++){
+      const x = rand(-3.3,3.3);
+      arr[i*3] = x; arr[i*3+1] = rand(-1.3,1.4); arr[i*3+2] = rand(-.7,.8);
+      const c = Math.random()<.45 ? cO : (x<0 ? cA : cR);
+      col[i*3]=c.r; col[i*3+1]=c.g; col[i*3+2]=c.b;
+    }
+    const gCh = new T.BufferGeometry();
+    gCh.setAttribute('position', new T.BufferAttribute(arr,3));
+    gCh.setAttribute('color',    new T.BufferAttribute(col,3));
+    const chispasNum = new T.Points(gCh, new T.PointsMaterial({
+      size:.1, map:TEX.punto, vertexColors:true, transparent:true, opacity:.85,
+      depthWrite:false, blending:T.AdditiveBlending, sizeAttenuation:true
+    }));
+    grupoNums.add(chispasNum);
+    grupoNums.userData.chispas = chispasNum;
+  }
+
+  // Los números usan una tipografía de Google, así que hay que esperarla:
+  // si se dibujaran antes, saldrían con la letra de repuesto. Si por lo que
+  // sea tarda demasiado, a los 2,5 segundos se arma igual.
+  (function esperarTipografia(){
+    const listo = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+    let hecho = false;
+    const arrancar = function(){ if(!hecho){ hecho = true; armarPortada3D(); } };
+    listo.then(arrancar).catch(arrancar);
+    setTimeout(arrancar, 2500);
+  })();
+
+  /* ─────────────────────────────
+     GALERÍA 3D (carrusel)
+  ───────────────────────────── */
+  const elGal = $('#anchor-galeria');
+  const scGal = new T.Scene();
+  const camGal = new T.PerspectiveCamera(42, 1, .1, 80);
+  lucesEstandar(scGal, .8);
+  scGal.add(new T.AmbientLight(0xffffff, .9));
+
+  const FOTOS = CFG.fotos || [];
+  const NF = Math.max(FOTOS.length, 1);
+  const PASO = (Math.PI*2)/NF;
+  // Caja donde tiene que entrar cada foto. Cada una toma su propia proporción
+  // adentro de esta caja, así no se estira ni se recorta: una foto parada sale
+  // angosta y alta, una acostada sale ancha y baja.
+  const CAJA_W = 3.0, CAJA_H = 2.5;
+  const MARCO = .07;               // grosor del marco
+  const HUECO = .16;               // separación entre la foto y su reflejo
+  const PISO  = -CAJA_H/2;         // todas las fotos apoyan acá abajo
+  // radio justo para que las fotos queden lado a lado sin pisarse
+  const RAD = Math.max(2.4, (CAJA_W*1.08)/(2*Math.sin(Math.PI/NF)));
+
+  const galGrupo = new T.Group();
+  scGal.add(galGrupo);
+  const tarjetas = [];
+
+  // plano de 1x1 apenas curvado (queda más elegante que uno plano).
+  // Se escala después según la proporción de cada foto; la curva no se escala,
+  // así que todas se curvan igual.
+  function planoCurvo(curva){
+    const g = new T.PlaneGeometry(1,1,14,10);
+    const p = g.attributes.position;
+    for(let i=0;i<p.count;i++){
+      const x = p.getX(i);
+      p.setZ(i, -(x*x)*curva);
+    }
+    g.computeVertexNormals();
+    return g;
+  }
+  const geoTarjeta = planoCurvo(.4);
+
+  const cargador = new T.TextureLoader();
+  cargador.setCrossOrigin('anonymous');
+  let fallaronTexturas = 0;
+
+  // los marcos van alternando: dorado, azul, rosa
+  const MARCOS = [0xf1c74a, 0x4a86e8, 0xff8cc0];
+
+  FOTOS.forEach((src,i)=>{
+    const a = i*PASO;
+    const nodo = new T.Group();
+    nodo.position.set(Math.sin(a)*RAD, 0, Math.cos(a)*RAD);
+    nodo.rotation.y = a;
+
+    const marco = new T.Mesh(geoTarjeta, matMetal(MARCOS[i%MARCOS.length], .3));
+    marco.position.z = -.035;
+    nodo.add(marco);
+
+    const mat = new T.MeshBasicMaterial({ color:0x0b0d18, toneMapped:false });
+    const foto = new T.Mesh(geoTarjeta, mat);
+    foto.userData.src = src; foto.userData.idx = i;
+    nodo.add(foto);
+
+    // reflejo en el "piso"
+    const matRef = new T.MeshBasicMaterial({
+      color:0x0b0d18, transparent:true, opacity:.26, toneMapped:false,
+      side:T.FrontSide, alphaMap:TEX.fade, depthWrite:false
+    });
+    const refl = new T.Mesh(geoTarjeta, matRef);
+    refl.renderOrder = -1;
+    nodo.add(refl);
+
+    // acomoda la tarjeta a la proporción real de la foto
+    function acomodar(proporcion){
+      let w = CAJA_H*proporcion, h = CAJA_H;
+      if (w > CAJA_W){ w = CAJA_W; h = CAJA_W/proporcion; }
+      const cy = PISO + h/2;
+      foto.scale.set(w, h, 1);            foto.position.y = cy;
+      marco.scale.set(w+MARCO*2, h+MARCO*2, 1); marco.position.y = cy;
+      // el reflejo va espejado por debajo del piso
+      refl.scale.set(w, -h, 1);           refl.position.y = PISO - HUECO - h/2;
+    }
+    acomodar(1);                          // provisorio hasta que cargue la foto
+
+    cargador.load(src,
+      tx => {
+        tx.colorSpace = T.SRGBColorSpace;
+        tx.anisotropy = Math.min(4, fgR.capabilities.getMaxAnisotropy());
+        mat.map = tx; mat.color.set(0xffffff); mat.needsUpdate = true;
+        matRef.map = tx; matRef.color.set(0xffffff); matRef.needsUpdate = true;
+        const im = tx.image;
+        if (im && im.width && im.height) acomodar(im.width/im.height);
+      },
+      undefined,
+      () => { fallaronTexturas++; }
+    );
+
+    galGrupo.add(nodo);
+    tarjetas.push(foto);
+  });
+
+  // la cámara se aleja lo necesario para que la foto del frente entre entera
+  function encuadrarGaleria(){
+    const r = elGal.getBoundingClientRect();
+    const a = (r.width > 2 && r.height > 2) ? r.width/r.height : 1;
+    const tan = Math.tan((camGal.fov*Math.PI/180)/2);
+    const dAlto  = (CAJA_H*1.45/2)/tan;
+    const dAncho = (CAJA_W*1.45/2)/(tan*a);
+    camGal.position.set(0, .12, RAD + clamp(Math.max(dAlto, dAncho), 3.2, 18));
+    camGal.lookAt(0, -.22, 0);
+  }
+  encuadrarGaleria();
+
+  // control del carrusel
+  const gal = { rot:0, destino:0, vel:0, arrastrando:false, x0:0, y0:0, rot0:0, movio:0, tUlt:performance.now(), indice:0 };
+
+  function galPointerDown(e){
+    gal.arrastrando = true; gal.movio = 0;
+    gal.x0 = e.clientX; gal.y0 = e.clientY; gal.rot0 = gal.rot; gal.vel = 0;
+    elGal.setPointerCapture && elGal.setPointerCapture(e.pointerId);
+  }
+  function galPointerMove(e){
+    if (!gal.arrastrando) return;
+    const dx = e.clientX - gal.x0;
+    gal.movio = Math.max(gal.movio, Math.abs(dx) + Math.abs(e.clientY - gal.y0));
+    const nueva = gal.rot0 - dx * .0062;
+    gal.vel = nueva - gal.rot;
+    gal.rot = nueva; gal.destino = nueva;
+  }
+  function galPointerUp(e){
+    if (!gal.arrastrando) return;
+    gal.arrastrando = false;
+    if (gal.movio < 9){                       // fue un toque, no un arrastre
+      const r = elGal.getBoundingClientRect();
+      const ndc = new T.Vector2(
+        ((e.clientX - r.left)/r.width)*2 - 1,
+        -((e.clientY - r.top)/r.height)*2 + 1
+      );
+      const rc = new T.Raycaster();
+      rc.setFromCamera(ndc, camGal);
+      const hit = rc.intersectObjects(tarjetas, false)[0];
+      if (hit) abrirFoto(hit.object.userData.src);
+      // si el dedo cayó al lado de la foto (en el marco o en el hueco),
+      // abre igual la que está al frente: en el celular hay que ser generoso
+      else if (tarjetas[gal.indice]) abrirFoto(tarjetas[gal.indice].userData.src);
+    } else {
+      // inercia + imán al centro de la foto más cercana
+      gal.destino = gal.rot + gal.vel * 9;
+      gal.destino = Math.round(gal.destino/PASO)*PASO;
+      gal.tUlt = performance.now();
+    }
+  }
+  elGal.addEventListener('pointerdown', galPointerDown);
+  elGal.addEventListener('pointermove', galPointerMove);
+  elGal.addEventListener('pointerup', galPointerUp);
+  elGal.addEventListener('pointercancel', ()=>{ gal.arrastrando=false; });
+  elGal.addEventListener('pointerleave', e=>{ if(gal.arrastrando) galPointerUp(e); });
+
+  const dots = $$('#galeria-dots i');
+  function actualizarDots(){
+    let i = ((-Math.round(gal.rot/PASO)) % NF + NF) % NF;
+    if (i !== gal.indice){ gal.indice = i; dots.forEach((d,k)=>d.classList.toggle('on', k===i)); }
+  }
+  if (dots[0]) dots[0].classList.add('on');
+
+  /* ─────────────────────────────
+     CAJA DE REGALO 3D
+     Azul con cintas doradas (por él) y moño rosa (por ella).
+  ───────────────────────────── */
+  const elReg = $('#anchor-regalo');
+  const scReg = new T.Scene();
+  const camReg = new T.PerspectiveCamera(40, 1, .1, 60);
+  camReg.position.set(0, 1.15, 4.7); camReg.lookAt(0,-.12,0);
+  lucesEstandar(scReg, 1);
+
+  const regalo = new T.Group();
+  const tapa = new T.Group();
+  {
+    const matCaja  = new T.MeshStandardMaterial({color:0x0d2f7a, metalness:.6, roughness:.28, envMap:ENV, envMapIntensity:1.2});
+    const matCinta = matMetal(0xf1c74a, .22);
+    const matMono  = new T.MeshPhysicalMaterial({color:0xff77b4, metalness:.75, roughness:.22, clearcoat:1, clearcoatRoughness:.1, envMap:ENV, envMapIntensity:1.5});
+    const S = 1.5, Hh = 1.05;
+
+    // la cara de arriba es más oscura: al volar la tapa se ve que quedó abierta
+    const matDentro = new T.MeshStandardMaterial({color:0x04060f, metalness:.05, roughness:.95});
+    const cuerpo = new T.Mesh(new T.BoxGeometry(S, Hh, S),
+      [matCaja, matCaja, matDentro, matCaja, matCaja, matCaja]);
+    cuerpo.position.y = -.1; regalo.add(cuerpo);
+    // cintas del cuerpo (quedan justo por debajo del borde)
+    const c1 = new T.Mesh(new T.BoxGeometry(S*1.02, Hh*.95, .22), matCinta); c1.position.y=-.11; regalo.add(c1);
+    const c2 = new T.Mesh(new T.BoxGeometry(.22, Hh*.95, S*1.02), matCinta); c2.position.y=-.11; regalo.add(c2);
+
+    // tapa (apenas más ancha que la caja, como una tapa de verdad)
+    const t = new T.Mesh(new T.BoxGeometry(S*1.07, .3, S*1.07), matCaja);
+    tapa.add(t);
+    const tc1 = new T.Mesh(new T.BoxGeometry(S*1.09, .31, .24), matCinta); tapa.add(tc1);
+    const tc2 = new T.Mesh(new T.BoxGeometry(.24, .31, S*1.09), matCinta); tapa.add(tc2);
+    // moño rosa
+    const lazoA = new T.Mesh(new T.TorusGeometry(.3,.08,10,26), matMono);
+    lazoA.position.set(-.26,.3,0); lazoA.rotation.set(Math.PI/2,0,.5); lazoA.scale.set(1,.62,1); tapa.add(lazoA);
+    const lazoB = lazoA.clone(); lazoB.position.x = .26; lazoB.rotation.z = -.5; tapa.add(lazoB);
+    const nudo = new T.Mesh(new T.SphereGeometry(.13,16,12), matMono);
+    nudo.position.y = .3; tapa.add(nudo);
+
+    tapa.position.y = .58;
+    regalo.add(tapa);
+
+    // brillito de fondo
+    const halo = new T.Sprite(new T.SpriteMaterial({map:TEX.punto,color:0xffd9a0,transparent:true,opacity:.26,depthWrite:false,blending:T.AdditiveBlending}));
+    halo.scale.setScalar(2.9); halo.position.z=-1.8; regalo.add(halo);
+  }
+  scReg.add(regalo);
+
+  const reg = { abierto:false, t:0, tembleque:0, proxTemblor:2.2 };
+  elReg.addEventListener('click', ()=>{
+    if (reg.abierto) return;
+    reg.abierto = true; reg.t = 0;
+    $('#regalo-hint').style.opacity = '0';
+    $('#cvu-reveal').classList.add('open');
+    const r = elReg.getBoundingClientRect();
+    confeti(r.left + r.width/2, r.top + r.height*.42, 130);
+    setTimeout(()=>{ $('#cvu-reveal').scrollIntoView({behavior:'smooth',block:'center'}); }, 550);
+  });
+
+  /* ─────────────────────────────
+     CONFETI (pantalla completa) — azul, oro y rosa
+  ───────────────────────────── */
+  const scConf = new T.Scene();
+  const MUNDO_H = 10;
+  const camConf = new T.OrthographicCamera(-5,5,5,-5,-50,50);
+  function ajustarConf(){
+    const a = innerWidth/innerHeight;
+    camConf.left=-MUNDO_H*a/2; camConf.right=MUNDO_H*a/2;
+    camConf.top=MUNDO_H/2; camConf.bottom=-MUNDO_H/2;
+    camConf.updateProjectionMatrix();
+  }
+  ajustarConf();
+  const pantallaAMundo = (px,py)=>({
+    x:(px/innerWidth - .5)*MUNDO_H*(innerWidth/innerHeight),
+    y:(.5 - py/innerHeight)*MUNDO_H
+  });
+
+  const N_CONF = [90, 160, 240][Q];
+  const confMesh = new T.InstancedMesh(
+    new T.PlaneGeometry(.13,.2),
+    new T.MeshBasicMaterial({side:T.DoubleSide, transparent:true, toneMapped:false}),
+    N_CONF
+  );
+  confMesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
+  confMesh.frustumCulled = false;
+  scConf.add(confMesh);
+  const confDat = [];
+  const PALETA = [0xffe294,0xe9bb3d,0xff6fae,0xffc6e0,0x1157d8,0x6aa8ff,0xfff6ea];
+  for(let i=0;i<N_CONF;i++){
+    confDat.push({vida:0, x:0,y:0, vx:0,vy:0, rx:0,ry:0,rz:0, wx:0,wy:0,wz:0, esc:1});
+    confMesh.setColorAt(i, new T.Color(PALETA[i%PALETA.length]));
+    _m.makeScale(0,0,0); confMesh.setMatrixAt(i,_m);
+  }
+  if (confMesh.instanceColor) confMesh.instanceColor.needsUpdate = true;
+  confMesh.instanceMatrix.needsUpdate = true;
+  let confActivo = 0, confCursor = 0;
+
+  function confeti(px, py, cuantos){
+    const o = pantallaAMundo(px, py);
+    const n = Math.min(cuantos || 100, N_CONF);
+    for(let k=0;k<n;k++){
+      const p = confDat[confCursor];
+      confMesh.setColorAt(confCursor, new T.Color(PALETA[(Math.random()*PALETA.length)|0]));
+      confCursor = (confCursor+1) % N_CONF;
+      const ang = rand(-Math.PI*.92, -Math.PI*.08);
+      const vel = rand(3.4, 8.6);
+      p.x = o.x + rand(-.3,.3); p.y = o.y + rand(-.3,.3);
+      p.vx = Math.cos(ang)*vel; p.vy = -Math.sin(ang)*vel;
+      p.rx=rand(0,6.3); p.ry=rand(0,6.3); p.rz=rand(0,6.3);
+      p.wx=rand(-9,9); p.wy=rand(-9,9); p.wz=rand(-6,6);
+      p.esc = rand(.7,1.5);
+      p.vida = rand(2.4,4.2);
+    }
+    confActivo = 1;
+    if (confMesh.instanceColor) confMesh.instanceColor.needsUpdate = true;
+  }
+
+  function actualizarConfeti(dt){
+    let vivos = 0;
+    for(let i=0;i<N_CONF;i++){
+      const p = confDat[i];
+      if (p.vida <= 0) continue;
+      vivos++;
+      p.vida -= dt;
+      p.vy -= 9.2*dt;
+      p.vx *= (1 - 1.1*dt); p.vy *= (1 - .5*dt);
+      p.vx += Math.sin(p.y*1.6 + i)*1.4*dt;   // aleteo
+      p.x += p.vx*dt; p.y += p.vy*dt;
+      p.rx += p.wx*dt; p.ry += p.wy*dt; p.rz += p.wz*dt;
+      const f = clamp(p.vida/0.8, 0, 1) * p.esc;
+      _e.set(p.rx,p.ry,p.rz); _q.setFromEuler(_e);
+      _v.set(p.x,p.y,0); _s.set(f,f,f);
+      _m.compose(_v,_q,_s);
+      confMesh.setMatrixAt(i,_m);
+      if (p.vida <= 0){ _m.makeScale(0,0,0); confMesh.setMatrixAt(i,_m); }
+    }
+    if (vivos){ confMesh.instanceMatrix.needsUpdate = true; confActivo = 1; }
+    else if (confActivo){ confMesh.instanceMatrix.needsUpdate = true; confActivo = 0; }
+  }
+
+  /* ─────────────────────────────
+     INTRO — EL SOBRE
+  ───────────────────────────── */
+  const scIntro = new T.Scene();
+  const camIntro = new T.PerspectiveCamera(42, innerWidth/innerHeight, .1, 60);
+  lucesEstandar(scIntro, 1.05);
+
+  // el sobre tiene que entrar entero en cualquier pantalla
+  const SOBRE_W = 3.3, SOBRE_H = 2.15;
+  let introZ = 6.2, introY = .1;
+  function encuadrarIntro(){
+    const a = innerWidth/innerHeight;
+    const tan = Math.tan((camIntro.fov*Math.PI/180)/2);
+    // 2.45 de alto deja lugar abajo para el título y el botón
+    const zAlto  = (SOBRE_H*2.45/2)/tan;
+    const zAncho = (SOBRE_W*1.24/2)/(tan*a);
+    introZ = clamp(Math.max(zAlto, zAncho), 4.4, 14);
+    const altoVisible = 2*introZ*tan;
+    introY = altoVisible * (a < .8 ? .05 : .10);   // sube un poco para no tapar el texto
+    camIntro.position.set(0, 0, introZ);
+    camIntro.lookAt(0,0,0);
+  }
+  encuadrarIntro();
+
+  const sobre = new T.Group();
+  const solapa = new T.Group();
+  const sello  = new T.Group();
+  const tarjeta = new T.Group();
+  let tarjetaTex = null, dibujarTarjeta = null;
+  let texIni = null, dibujarInicial = null;
+
+  // ShapeGeometry usa las coordenadas del dibujo como UV; hay que llevarlas a 0-1
+  // o la textura del papel se estira y deja manchas.
+  function uvNormalizadas(g){
+    const uv = g.attributes.uv;
+    let minX=Infinity, maxX=-Infinity, minY=Infinity, maxY=-Infinity;
+    for(let i=0;i<uv.count;i++){
+      const x=uv.getX(i), y=uv.getY(i);
+      if(x<minX)minX=x; if(x>maxX)maxX=x;
+      if(y<minY)minY=y; if(y>maxY)maxY=y;
+    }
+    const w = (maxX-minX)||1, h = (maxY-minY)||1;
+    for(let i=0;i<uv.count;i++){
+      uv.setXY(i, (uv.getX(i)-minX)/w, (uv.getY(i)-minY)/h);
+    }
+    uv.needsUpdate = true;
+    return g;
+  }
+
+  {
+    const W = SOBRE_W, H = SOBRE_H;
+    // sobre de papel crema con filete dorado
+    const matPapel = new T.MeshStandardMaterial({
+      color:0xffffff, map:TEX.papel, metalness:.1, roughness:.72,
+      envMap:ENV, envMapIntensity:.5, side:T.DoubleSide
+    });
+    const matPapel2 = matPapel.clone(); matPapel2.color.set(0xd8cdb4);  // frente en V
+    const matPapel3 = matPapel.clone(); matPapel3.color.set(0xf2ead6);  // solapa
+    const matOroFino = new T.MeshBasicMaterial({map:TEX.oro, toneMapped:false});
+
+    // sombra en el piso imaginario
+    const sombra = new T.Sprite(new T.SpriteMaterial({map:TEX.sombra, transparent:true, opacity:.6, depthWrite:false}));
+    sombra.scale.set(W*1.5, H*1.2, 1); sombra.position.set(.15,-.22,-.35);
+    sobre.add(sombra);
+
+    // filete dorado del borde
+    const borde = new T.Mesh(new T.PlaneGeometry(W*1.03, H*1.045), matOroFino);
+    borde.position.z = -.02; sobre.add(borde);
+
+    // parte de atrás
+    const atras = new T.Mesh(new T.PlaneGeometry(W,H), matPapel);
+    sobre.add(atras);
+
+    // frente en V
+    const forma = new T.Shape();
+    forma.moveTo(-W/2, -H/2); forma.lineTo(W/2, -H/2);
+    forma.lineTo(W/2, H/2*.34); forma.lineTo(0, -H/2*.18); forma.lineTo(-W/2, H/2*.34);
+    forma.closePath();
+    const frente = new T.Mesh(uvNormalizadas(new T.ShapeGeometry(forma)), matPapel2);
+    frente.position.z = .04; sobre.add(frente);
+    // hilo dorado siguiendo la V del frente
+    const hilo = new T.Line(
+      new T.BufferGeometry().setFromPoints([
+        new T.Vector3(-W/2, H/2*.34, .05), new T.Vector3(0, -H/2*.18, .05), new T.Vector3(W/2, H/2*.34, .05)
+      ]),
+      new T.LineBasicMaterial({color:0xe9bb3d, transparent:true, opacity:.85})
+    );
+    sobre.add(hilo);
+
+    // solapa (se abre)
+    const fSol = new T.Shape();
+    fSol.moveTo(-W/2, 0); fSol.lineTo(W/2, 0); fSol.lineTo(0, -H*.62); fSol.closePath();
+    const solapaMesh = new T.Mesh(uvNormalizadas(new T.ShapeGeometry(fSol)), matPapel3);
+    solapa.add(solapaMesh);
+    // filete dorado del borde de la solapa
+    const solapaBorde = new T.Line(
+      new T.BufferGeometry().setFromPoints([
+        new T.Vector3(-W/2, 0, .004), new T.Vector3(0, -H*.62, .004), new T.Vector3(W/2, 0, .004)
+      ]),
+      new T.LineBasicMaterial({color:0xffe294, transparent:true, opacity:.95})
+    );
+    solapa.add(solapaBorde);
+    solapa.position.set(0, H/2, .07);
+    sobre.add(solapa);
+
+    // sello de lacre dorado con las iniciales
+    const disco = new T.Mesh(new T.CylinderGeometry(.32,.32,.075,32), new T.MeshStandardMaterial({
+      color:0xe9bb3d, metalness:.9, roughness:.32, envMap:ENV, envMapIntensity:1.4
+    }));
+    disco.rotation.x = Math.PI/2; sello.add(disco);
+    const anilloSello = new T.Mesh(new T.TorusGeometry(.215,.026,8,28), new T.MeshStandardMaterial({
+      color:0x0a2a72, metalness:.5, roughness:.45
+    }));
+    anilloSello.position.z = .045; sello.add(anilloSello);
+    // iniciales dibujadas en un plano (se achican solas si son varias letras)
+    const cIni = document.createElement('canvas'); cIni.width=cIni.height=128;
+    dibujarInicial = ()=>{
+      const xIni = cIni.getContext('2d');
+      xIni.clearRect(0,0,128,128);
+      xIni.fillStyle='#191308';
+      const txt = (CFG.inicial || CFG.nombreEl || 'J');
+      let px = 72;
+      xIni.textAlign='center'; xIni.textBaseline='middle';
+      // baja el tamaño hasta que entre adentro del sello
+      do{
+        xIni.font='700 '+px+'px "Playfair Display", Georgia, serif';
+        px -= 2;
+      } while (px > 14 && xIni.measureText(txt).width > 86);
+      xIni.fillText(txt, 64, 67);
+    };
+    dibujarInicial();
+    texIni = new T.CanvasTexture(cIni); texIni.colorSpace = T.SRGBColorSpace;
+    const inicial = new T.Mesh(new T.PlaneGeometry(.32,.32), new T.MeshBasicMaterial({map:texIni, transparent:true, toneMapped:false}));
+    inicial.position.z = .052; sello.add(inicial);
+    sello.position.set(0, -H*.09, .1);
+    sobre.add(sello);
+
+    // tarjeta que sale del sobre: del azul al rosa, con marco dorado
+    const cT = document.createElement('canvas'); cT.width=760; cT.height=470;
+    dibujarTarjeta = ()=>{
+      const xT = cT.getContext('2d');
+      const gT = xT.createLinearGradient(0,470,760,0);
+      gT.addColorStop(0,'#0d2f7a'); gT.addColorStop(.34,'#101326');
+      gT.addColorStop(.62,'#1a1020'); gT.addColorStop(1,'#7c2450');
+      xT.fillStyle=gT; xT.fillRect(0,0,760,470);
+      xT.strokeStyle='#e9bb3d'; xT.lineWidth=2.5; xT.strokeRect(20,20,720,430);
+      xT.strokeStyle='rgba(233,187,61,.4)'; xT.lineWidth=1; xT.strokeRect(31,31,698,408);
+      xT.textAlign='center';
+      xT.fillStyle='#e9bb3d';
+      xT.font='600 16px Montserrat, sans-serif';
+      xT.fillText('T E N E M O S   E L   A G R A D O   D E   I N V I T A R T E', 380, 108);
+      // los dos nombres, con el & dorado en el medio
+      xT.fillStyle='#ffffff';
+      xT.font='500 56px "Playfair Display", Georgia, serif';
+      const nEl = CFG.nombreEl || 'Jeremías', nElla = CFG.nombreElla || 'Ariana';
+      const wEl = xT.measureText(nEl).width, wElla = xT.measureText(nElla).width;
+      xT.font='400 62px "Great Vibes", cursive';
+      const wAmp = xT.measureText('&').width + 28;
+      const total = wEl + wAmp + wElla;
+      let x0 = 380 - total/2;
+      xT.textAlign='left';
+      xT.font='500 56px "Playfair Display", Georgia, serif';
+      xT.fillText(nEl, x0, 206);
+      xT.fillStyle='#ffe294';
+      xT.font='400 62px "Great Vibes", cursive';
+      xT.fillText('&', x0 + wEl + 14, 210);
+      xT.fillStyle='#ffffff';
+      xT.font='500 56px "Playfair Display", Georgia, serif';
+      xT.fillText(nElla, x0 + wEl + wAmp, 206);
+      xT.textAlign='center';
+      xT.strokeStyle='rgba(233,187,61,.7)'; xT.lineWidth=1;
+      xT.beginPath(); xT.moveTo(250,246); xT.lineTo(510,246); xT.stroke();
+      xT.fillStyle='#ffe294';
+      xT.font='400 32px "Playfair Display", Georgia, serif';
+      xT.fillText((CFG.edadEl||'23')+'  &  '+(CFG.edadElla||'21')+'  AÑOS', 380, 296);
+      xT.fillStyle='rgba(255,255,255,.62)';
+      xT.font='500 17px Montserrat, sans-serif';
+      xT.fillText((CFG.fechaTexto||'').toUpperCase(), 380, 368);
+    };
+    dibujarTarjeta();
+    tarjetaTex = new T.CanvasTexture(cT); tarjetaTex.colorSpace = T.SRGBColorSpace;
+
+    const tMesh = new T.Mesh(new T.PlaneGeometry(2.95, 1.82), new T.MeshStandardMaterial({
+      map:tarjetaTex, metalness:.12, roughness:.55, envMap:ENV, envMapIntensity:.6
+    }));
+    tarjeta.add(tMesh);
+    const tBorde = new T.Mesh(new T.PlaneGeometry(3.02, 1.89), matOroFino.clone());
+    tBorde.position.z = -.012; tarjeta.add(tBorde);
+    tarjeta.position.set(0, 0, .025);
+    tarjeta.visible = false;
+    sobre.add(tarjeta);
+
+    // resplandor
+    const halo = new T.Sprite(new T.SpriteMaterial({map:TEX.punto,color:0xffd9a0,transparent:true,opacity:.4,depthWrite:false,blending:T.AdditiveBlending}));
+    halo.scale.setScalar(5.2); halo.position.z = -2.4; sobre.add(halo);
+  }
+  scIntro.add(sobre);
+
+  // Las fuentes de Google tardan un poquito en llegar. Cuando terminan de
+  // cargar se vuelven a dibujar la tarjeta y el sello, así salen con la
+  // tipografía buena y no con la de respaldo.
+  if (document.fonts && document.fonts.ready){
+    document.fonts.ready.then(()=>{
+      if (dibujarTarjeta && tarjetaTex){ dibujarTarjeta(); tarjetaTex.needsUpdate = true; }
+      if (dibujarInicial && texIni){ dibujarInicial(); texIni.needsUpdate = true; }
+    }).catch(()=>{});
+  }
+
+  // brillos alrededor del sobre
+  const chispas = new T.Points(
+    (()=>{ const n=[120,220,340][Q], a=new Float32Array(n*3), c=new Float32Array(n*3);
+      const cA=new T.Color(COL.azulCl), cR=new T.Color(COL.rosaCl), cO=new T.Color(COL.oroCl);
+      for(let i=0;i<n;i++){
+        const x=rand(-7,7);
+        a[i*3]=x; a[i*3+1]=rand(-5,5); a[i*3+2]=rand(-6,2.5);
+        const col = Math.random()<.5 ? cO : (x<0?cA:cR);
+        c[i*3]=col.r; c[i*3+1]=col.g; c[i*3+2]=col.b;
+      }
+      const g=new T.BufferGeometry();
+      g.setAttribute('position',new T.BufferAttribute(a,3));
+      g.setAttribute('color',new T.BufferAttribute(c,3));
+      return g; })(),
+    new T.PointsMaterial({size:.1, map:TEX.punto, vertexColors:true, transparent:true, opacity:.9,
+      depthWrite:false, blending:T.AdditiveBlending, sizeAttenuation:true})
+  );
+  scIntro.add(chispas);
+
+  /* ── Estado de la intro ── */
+  const intro = { activa:true, abriendo:false, t:0, t0:0, terminada:false };
+
+  function abrirSobre(){
+    if (intro.abriendo) return;
+    intro.abriendo = true; intro.t = 0; intro.t0 = performance.now();
+    $('#intro-ui').classList.add('off');
+    $('#btn-skip').classList.add('off');
+    pedirGiroscopio();
+  }
+  function cerrarIntro(){
+    if (intro.terminada) return;
+    intro.terminada = true; intro.activa = false;
+    fgCv.style.zIndex = '3';
+    $('#intro').classList.add('off');
+    document.body.classList.remove('intro-lock');
+    setTimeout(()=>{ $('#btn-fiesta').classList.add('on'); }, 1400);
+    encuadrarGaleria();
+    setTimeout(()=>{ $('#intro').style.display='none'; }, 900);
+    // liberar la memoria del sobre (sin tocar las texturas que comparte con el resto)
+    setTimeout(()=>{
+      const compartidas = new Set(Object.values(TEX));
+      scIntro.traverse(o=>{
+        if (o.geometry) o.geometry.dispose();
+        if (!o.material) return;
+        const ms = Array.isArray(o.material) ? o.material : [o.material];
+        ms.forEach(m=>{
+          if (m.map && !compartidas.has(m.map)) m.map.dispose();
+          m.dispose();
+        });
+      });
+      scIntro.clear();
+    }, 1200);
+  }
+  document.body.classList.add('intro-lock');
+  fgCv.style.zIndex = '9500';
+  $('#btn-abrir').addEventListener('click', abrirSobre);
+  $('#btn-skip').addEventListener('click', ()=>{
+    $('#intro-ui').classList.add('off'); $('#btn-skip').classList.add('off');
+    pedirGiroscopio(); cerrarIntro();
+  });
+
+  function destello(fuerza){
+    const f = $('#flash');
+    f.style.transition = 'none'; f.style.opacity = String(fuerza);
+    requestAnimationFrame(()=>{ f.style.transition='opacity .75s ease'; f.style.opacity='0'; });
+  }
+
+  /* ─────────────────────────────
+     Movimiento del mouse / giroscopio
+  ───────────────────────────── */
+  const puntero = { x:0, y:0, sx:0, sy:0 };
+  addEventListener('pointermove', e=>{
+    puntero.x = (e.clientX/innerWidth)*2 - 1;
+    puntero.y = (e.clientY/innerHeight)*2 - 1;
+  }, {passive:true});
+
+  let giroListo = false;
+  function pedirGiroscopio(){
+    if (giroListo) return;
+    const activar = ()=>{
+      giroListo = true;
+      addEventListener('deviceorientation', e=>{
+        if (e.gamma == null) return;
+        puntero.x = clamp(e.gamma/32, -1, 1);
+        puntero.y = clamp((e.beta - 45)/40, -1, 1);
+      }, {passive:true});
+    };
+    const D = window.DeviceOrientationEvent;
+    if (D && typeof D.requestPermission === 'function'){
+      D.requestPermission().then(r=>{ if(r==='granted') activar(); }).catch(()=>{});
+    } else if (D) activar();
+  }
+
+  /* ─── La foto redonda se inclina siguiendo el dedo o el giro del teléfono ─── */
+  const fotoTilt = $('#foto-tilt');
+
+  /* ─────────────────────────────
+     El botón de papel picado (el 🎉 de abajo a la derecha)
+  ───────────────────────────── */
+  const btnFiesta = $('#btn-fiesta');
+  btnFiesta.addEventListener('click', ()=>{
+    const r = btnFiesta.getBoundingClientRect();
+    confeti(r.left + r.width/2, r.top + r.height/2, 150);
+  });
+
+  /* ─────────────────────────────
+     Confeti al confirmar
+  ───────────────────────────── */
+  $('#btn-confirmar').addEventListener('click', e=>{
+    const r = e.currentTarget.getBoundingClientRect();
+    confeti(r.left + r.width/2, r.top + r.height/2, 170);
+  });
+
+  /* ─────────────────────────────
+     Medidas y bucle principal
+  ───────────────────────────── */
+  let W = innerWidth, H = innerHeight;
+  function redimensionar(){
+    W = innerWidth; H = innerHeight;
+    bgR.setSize(W,H,true); fgR.setSize(W,H,true);
+    bgCam.aspect = W/H; bgCam.updateProjectionMatrix();
+    camIntro.aspect = W/H; camIntro.updateProjectionMatrix();
+    if (intro.activa && !intro.abriendo) encuadrarIntro();
+    encuadrarGaleria();
+    ajustarConf();
+  }
+  addEventListener('resize', redimensionar);
+  addEventListener('orientationchange', ()=>setTimeout(redimensionar,250));
+
+  // dibuja una escena dentro del rectángulo de un elemento del HTML
+  function dibujarEn(el, scene, cam){
+    const r = el.getBoundingClientRect();
+    if (r.width < 2 || r.height < 2) return false;
+    if (r.bottom < -60 || r.top > H + 60) return false;
+    const x = r.left, y = H - r.bottom, w = r.width, h = r.height;
+    fgR.setViewport(x, y, w, h);
+    fgR.setScissor(x, y, w, h);
+    fgR.setScissorTest(true);
+    if (Math.abs(cam.aspect - w/h) > .001){ cam.aspect = w/h; cam.updateProjectionMatrix(); }
+    fgR.clearDepth();
+    fgR.render(scene, cam);
+    return true;
+  }
+
+  let ultimo = performance.now();
+  let scrollNorm = 0;
+  let visible = true;
+  document.addEventListener('visibilitychange', ()=>{
+    visible = !document.hidden;
+    ultimo = performance.now();
+  });
+
+  function bucle(ahora){
+    requestAnimationFrame(bucle);
+    if (!visible) return;
+
+    let dt = (ahora - ultimo)/1000;
+    ultimo = ahora;
+    if (dt > .05) dt = .05;               // evita saltos al volver a la pestaña
+    const t = ahora/1000;
+
+    // suavizado del puntero
+    puntero.sx = lerp(puntero.sx, puntero.x, .06);
+    puntero.sy = lerp(puntero.sy, puntero.y, .06);
+
+    const doc = Math.max(1, document.body.scrollHeight - H);
+    scrollNorm = clamp(scrollY/doc, 0, 1);
+
+    /* ── FONDO ── */
+    bgCam.position.y = -scrollNorm * 22;
+    bgCam.position.x = lerp(bgCam.position.x, puntero.sx * 1.5, .08);
+    bgCam.rotation.y = -puntero.sx * .045;
+    bgCam.rotation.x =  puntero.sy * .03;
+
+    polvo.rotation.y = t * .012;
+    polvo.material.opacity = .66 + Math.sin(t*.9)*.1;   // titileo suave
+
+    bokeh.forEach(s=>{
+      s.position.y += s.userData.vy * dt;
+      if (s.position.y > bgCam.position.y + 26) s.position.y = bgCam.position.y - 26;
+      s.material.opacity = .06 + Math.sin(t*.5 + s.userData.fase)*.04;
+    });
+
+    // globos, corazones y estrellas suben; el papel picado cae.
+    // Cuando uno se va de pantalla vuelve a entrar por el otro lado, pero
+    // siempre del MISMO costado, para que la división no se mezcle.
+    flotantes.forEach(gr=>{
+      const alto = gr.alto;
+      for(let i=0;i<gr.n;i++){
+        const p = gr.datos[i];
+        p.y += p.vy * gr.dir * dt;
+        const lim = bgCam.position.y;
+        if (gr.dir > 0 && p.y > lim + 20){ p.y = lim - 20; p.x = p.lado*rand(1.2,17); }
+        if (gr.dir < 0 && p.y < lim - 20){ p.y = lim + 20; p.x = p.lado*rand(1.2,17); }
+        p.rx += p.dx*dt; p.ry += p.dy*dt; p.rz += p.dz*dt;
+        const bx = p.x + Math.sin(t*p.bal + p.fase) * 1.15;
+        // los globos no dan vueltas: se mecen y quedan siempre parados
+        if (alto > 1){ _e.set(0, Math.sin(t*.5+p.fase)*.35, Math.sin(t*.8+p.fase)*.12); }
+        else { _e.set(p.rx,p.ry,p.rz); }
+        _q.setFromEuler(_e);
+        _v.set(bx, p.y, p.z); _s.set(p.s/alto, p.s, p.s);
+        _m.compose(_v,_q,_s);
+        gr.malla.setMatrixAt(i,_m);
+      }
+      gr.malla.instanceMatrix.needsUpdate = true;
+    });
+
+    bgR.render(bgScene, bgCam);
+
+    /* ── DELANTE ── */
+    fgR.setScissorTest(false);
+    fgR.setViewport(0,0,W,H);
+    fgR.clear();
+
+    if (intro.activa){
+      // el sobre flota
+      const flot = Math.sin(t*1.15)*.09;
+      if (!intro.abriendo){
+        // siempre se balancea un poco, así se nota que es 3D aunque nadie toque
+        const vaivenY = Math.sin(t*.52)*.30;
+        const vaivenX = Math.cos(t*.41)*.11 - .05;
+        sobre.position.set(puntero.sx*.35, flot + introY, 0);
+        sobre.rotation.y = lerp(sobre.rotation.y, vaivenY + puntero.sx*.34, .07);
+        sobre.rotation.x = lerp(sobre.rotation.x, vaivenX + puntero.sy*.2, .07);
+        sobre.rotation.z = Math.sin(t*.8)*.025;
+        sello.scale.setScalar(1 + Math.sin(t*2.4)*.045);
+      } else {
+        // se mide con el reloj real, no sumando cuadros: así la apertura dura
+        // siempre lo mismo aunque el celular vaya lento
+        intro.t = (ahora - intro.t0)/1000;
+        const it = intro.t;
+
+        // 1) el sello se rompe
+        const s1 = seg(it, 0, .38);
+        if (s1 > 0){
+          const e = easeBack(s1);
+          sello.scale.setScalar(Math.max(0, (1 + e*.5) * (1 - s1*s1)));
+          sello.position.z = .1 + s1*.5;
+          sello.rotation.z = s1 * 2.2;
+        }
+        if (s1 >= 1) sello.visible = false;
+
+        // 2) se abre la solapa
+        const s2 = seg(it, .28, 1.12);
+        solapa.rotation.x = -easeIO(s2) * 2.62;
+
+        // 3) sale la tarjeta
+        //    Se queda a la misma profundidad todo el tiempo (metida entre el
+        //    dorso y el frente del sobre, y siempre por detrás de la solapa):
+        //    así sube derechita y la solapa nunca la corta.
+        const s3 = seg(it, .92, 1.95);
+        if (s3 > 0){
+          tarjeta.visible = true;
+          const e = easeOut(s3);
+          tarjeta.position.set(0, e*1.62, .025);
+          tarjeta.rotation.x = -e*.06;
+          tarjeta.scale.setScalar(.86 + e*.14);
+        }
+
+        // 4) LA SOLAPA SE BORRA APENAS EMPIEZA A SALIR LA TARJETA.
+        //    Es la única parte del sobre que le queda por DELANTE, y era la
+        //    que se veía atravesarla. El frente y el dorso, en cambio, tienen
+        //    que quedarse un rato: son los que hacen que la tarjeta parezca
+        //    estar saliendo de adentro del sobre.
+        const sSolapa = seg(it, .9, 1.36);
+        if (sSolapa > 0){
+          const opS = 1 - sSolapa;
+          solapa.traverse(o=>{
+            if (o.material && o.material.opacity !== undefined){
+              o.material.transparent = true;
+              o.material.opacity = opS;
+            }
+          });
+        }
+
+        // 5) la cámara se acerca a la tarjeta y el resto del sobre se desvanece
+        const s4 = seg(it, 1.55, 2.75);
+        if (s4 > 0){
+          const e = easeIO(s4);
+          camIntro.position.z = lerp(introZ, introZ*.42, e);
+          camIntro.position.y = lerp(0, (introY + 1.62)*.95, e);
+          camIntro.lookAt(0, lerp(0, introY + 1.62, e), lerp(0,.04,e));
+          // el sobre se desvanece (la solapa ya se borró antes: si entrara
+          // acá volvería a aparecer de golpe)
+          sobre.children.forEach(c=>{
+            if (c === tarjeta || c === solapa) return;
+            c.traverse && c.traverse(o=>{
+              if (o.material && o.material.opacity !== undefined){
+                o.material.transparent = true;
+                o.material.opacity = Math.max(0, 1 - e*1.25);
+              }
+            });
+          });
+        }
+
+        // 6) destello + confeti + se muestra la invitación
+        if (it >= 2.62 && !intro.terminada){
+          destello(.9);
+          confeti(innerWidth/2, innerHeight*.42, 200);
+          cerrarIntro();
+        }
+        sobre.rotation.y = lerp(sobre.rotation.y, 0, .12);
+        sobre.rotation.x = lerp(sobre.rotation.x, 0, .12);
+      }
+
+      chispas.rotation.y = t*.06;
+      chispas.rotation.z = Math.sin(t*.3)*.05;
+      chispas.material.opacity = .5 + Math.sin(t*1.6)*.25;
+
+      fgR.render(scIntro, camIntro);
+    }
+
+    if (!intro.activa){
+      /* LAS BANDERAS — ondean todo el tiempo, cada una a su ritmo */
+      for(let i=0;i<banderas.length;i++) ondear(banderas[i], t, i*2.4);
+
+      /* LOS NÚMEROS — se mecen apenas, lo justo para que se les vea el canto */
+      grupoNums.rotation.y = Math.sin(t*.42)*.20 + puntero.sx*.16;
+      grupoNums.rotation.x = lerp(grupoNums.rotation.x, .03 + puntero.sy*.09, .05);
+      grupoNums.rotation.z = Math.sin(t*.7)*.018;
+      grupoNums.position.y = Math.sin(t*1.15)*.06;
+      // uno se mueve un toque después que el otro
+      numIzq.position.y = Math.sin(t*1.4)*.045;
+      numDer.position.y = Math.sin(t*1.4 + 1.9)*.045;
+      numIzq.rotation.z = Math.sin(t*.85)*.028;
+      numDer.rotation.z = Math.sin(t*.85 + 2.4)*.028;
+      if (corazonMesh){
+        // latido: dos golpes seguidos y una pausa, como un corazón de verdad
+        const c = t % 1.6;
+        const latido = c < .16 ? Math.sin(c/.16*Math.PI)*.14
+                    : (c < .42 && c > .26 ? Math.sin((c-.26)/.16*Math.PI)*.09 : 0);
+        corazonMesh.scale.setScalar(.52 * (1 + latido));
+        corazonMesh.rotation.y = Math.sin(t*.8)*.35;
+      }
+      if (grupoNums.userData.chispas){
+        grupoNums.userData.chispas.rotation.z = t*.06;
+        grupoNums.userData.chispas.material.opacity = .6 + Math.sin(t*1.8)*.28;
+      }
+      dibujarEn(elNums, scNum, camNum);
+
+      // la foto redonda se inclina siguiendo el dedo
+      if (fotoTilt){
+        fotoTilt.style.setProperty('--tx', (puntero.sx*9).toFixed(2)+'deg');
+        fotoTilt.style.setProperty('--ty', (-puntero.sy*7).toFixed(2)+'deg');
+      }
+
+      /* GALERÍA */
+      if (!gal.arrastrando){
+        if (Math.abs(gal.destino - gal.rot) > .0006){
+          gal.rot = lerp(gal.rot, gal.destino, 1 - Math.pow(.0018, dt));
+        } else {
+          gal.rot = gal.destino;
+          // sola pasa a la foto siguiente y se queda quieta un rato
+          if (ahora - gal.tUlt > 3600){ gal.destino -= PASO; gal.tUlt = ahora; }
+        }
+      }
+      galGrupo.rotation.y = gal.rot;
+      // las fotos de los costados se achican un poco
+      galGrupo.children.forEach((nodo,i)=>{
+        const a = i*PASO + gal.rot;
+        const frente = Math.cos(a);                  // 1 = al frente
+        const e = .82 + .18*Math.max(0,frente);
+        nodo.scale.setScalar(e);
+      });
+      actualizarDots();
+      camGal.position.y = lerp(camGal.position.y, .12 + puntero.sy*.5, .05);
+      camGal.lookAt(0,-.22,0);
+      dibujarEn(elGal, scGal, camGal);
+
+      /* REGALO */
+      if (reg.abierto){
+        reg.t += dt;
+        const e = easeOut(clamp(reg.t/1.05,0,1));
+        tapa.position.y = .58 + e*2.35;
+        tapa.rotation.z = e*1.5;
+        tapa.rotation.x = e*.85;
+        tapa.position.x = e*.85;
+        const op = clamp(1 - (reg.t-1.1)/.9, 0, 1);
+        tapa.traverse(o=>{ if(o.material){ o.material.transparent=true; o.material.opacity=op; } });
+        regalo.rotation.y += dt*.35;
+      } else {
+        reg.proxTemblor -= dt;
+        if (reg.proxTemblor <= 0){ reg.tembleque = .55; reg.proxTemblor = rand(3.5,6); }
+        let sac = 0;
+        if (reg.tembleque > 0){ reg.tembleque -= dt; sac = Math.sin(reg.tembleque*46)*reg.tembleque*.16; }
+        // queda siempre de tres cuartos, así se ve el volumen de la caja
+        regalo.rotation.y = .52 + Math.sin(t*.55)*.34 + sac;
+        regalo.rotation.z = sac*.5;
+        regalo.position.y = Math.sin(t*1.5)*.07 + Math.abs(sac)*.6;
+      }
+      regalo.rotation.x = lerp(regalo.rotation.x, puntero.sy*.12, .05);
+      dibujarEn(elReg, scReg, camReg);
+    }
+
+    /* CONFETI (siempre encima) */
+    actualizarConfeti(dt);
+    if (confActivo){
+      fgR.setScissorTest(false);
+      fgR.setViewport(0,0,W,H);
+      fgR.clearDepth();
+      fgR.render(scConf, camConf);
+    }
+  }
+  requestAnimationFrame(bucle);
+
+  // aviso si las fotos no se pudieron cargar en la galería 3D
+  setTimeout(()=>{
+    if (fallaronTexturas > 0 && location.protocol === 'file:'){
+      document.body.classList.add('no3d-galeria');
+      $('#aviso-local').style.display = 'block';
+    }
+  }, 2500);
+}
+
+})();
+</script>
+</body>
+</html>
