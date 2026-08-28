@@ -164,6 +164,20 @@ body.intro-lock{overflow:hidden;height:100%}
 #gl-fg{z-index:3}
 
 /* Destellos CSS: sólo se usan si el celu NO soporta 3D */
+/* ─── BOTÓN MÚSICA ─── */
+#btn-musica{
+  position:fixed;right:14px;
+  bottom:calc(env(safe-area-inset-bottom,0px) + 80px);z-index:8000;
+  background:linear-gradient(135deg,var(--oro),var(--oro-osc));
+  color:#0b0b0c;border:1px solid rgba(255,226,148,.4);border-radius:50%;
+  width:52px;height:52px;font-size:1.2rem;cursor:pointer;
+  box-shadow:0 6px 24px rgba(0,0,0,.6);
+  transition:transform .2s,opacity .5s;
+  opacity:0;pointer-events:none;
+}
+#btn-musica.on{opacity:1;pointer-events:auto}
+#btn-musica:active{transform:scale(.92)}
+
 .petals-bg{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 .petal{position:absolute;font-size:1rem;opacity:0;animation:petal-fall linear infinite}
 @keyframes petal-fall{
@@ -697,6 +711,11 @@ body.no3d #anchor-galeria,body.no3d .galeria-hint,body.no3d .galeria-dots{displa
 <canvas id="gl-fg"></canvas>
 <div class="petals-bg" id="petals"></div>
 
+<audio id="musica" loop preload="auto">
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+<button id="btn-musica" aria-label="Música">🎵</button>
+
 <div id="aviso-local">
   ⚠️ Estás abriendo el archivo con doble clic.<br>
   Para verla completa en la PC, abrí <b>VER INVITACION.bat</b>
@@ -1155,10 +1174,26 @@ function terminarIntroSimple(){
     $('#intro').classList.add('off'); $('#intro-ui').classList.add('off'); $('#btn-skip').classList.add('off');
     document.body.classList.remove('intro-lock');
     setTimeout(()=>{ $('#intro').style.display='none'; },900);
+    $('#btn-musica').classList.add('on'); playMusica();
   });
   $('#btn-skip').addEventListener('click',()=>$('#btn-abrir').click());
   document.body.classList.add('intro-lock');
 }
+
+/* ── Música ── */
+const audio = $('#musica');
+function playMusica(){
+  audio.volume = 0;
+  const pr = audio.play();
+  if (pr && pr.catch) pr.catch(()=>{ $('#btn-musica').textContent='🎵'; });
+  $('#btn-musica').textContent='🔊';
+  // sube el volumen de a poco
+  let v=0; const iv=setInterval(()=>{ v+=.02; audio.volume=Math.min(v,.42); if(v>=.42) clearInterval(iv); },60);
+}
+$('#btn-musica').addEventListener('click',()=>{
+  if (audio.paused){ playMusica(); }
+  else { audio.pause(); $('#btn-musica').textContent='🎵'; }
+});
 
 /* ══════════════════════════════════════════════════════════════
    MOTOR PRINCIPAL
@@ -2282,6 +2317,7 @@ function arrancar3D(){
     intro.abriendo = true; intro.t = 0; intro.t0 = performance.now();
     $('#intro-ui').classList.add('off');
     $('#btn-skip').classList.add('off');
+    playMusica();
     pedirGiroscopio();
   }
   function cerrarIntro(){
@@ -2290,6 +2326,7 @@ function arrancar3D(){
     fgCv.style.zIndex = '3';
     $('#intro').classList.add('off');
     document.body.classList.remove('intro-lock');
+    $('#btn-musica').classList.add('on');
     setTimeout(()=>{ $('#btn-fiesta').classList.add('on'); }, 1400);
     encuadrarGaleria();
     setTimeout(()=>{ $('#intro').style.display='none'; }, 900);
@@ -2313,7 +2350,7 @@ function arrancar3D(){
   $('#btn-abrir').addEventListener('click', abrirSobre);
   $('#btn-skip').addEventListener('click', ()=>{
     $('#intro-ui').classList.add('off'); $('#btn-skip').classList.add('off');
-    pedirGiroscopio(); cerrarIntro();
+    playMusica(); pedirGiroscopio(); cerrarIntro();
   });
 
   function destello(fuerza){
